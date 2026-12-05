@@ -66,7 +66,9 @@ export default function CancellationsPage(root) {
             <td><div class="folio">${r.sale.folio}</div><div class="amount">${formatMoney(r.sale.amount)}</div>${StatusPill(r.status)}</td>
             <td>${r.employeeName}</td>
             <td>${formatShortDate(r.createdAt)}<br />${formatTime(r.createdAt)}</td>
-            <td>${r.sale.packageName.replace(/^Paquete \d+ · /, '')}</td>
+            <td>${r.sale.packageName.replace(/^Paquete \d+ · /, '')}${r.sale.cardCode
+              ? html`<div class="muted small">Tarjeta ${r.sale.cardCode}${r.sale.isFree ? ' · lavado gratis: al aprobar, el cliente conserva su beneficio' : ` · visita ${r.sale.visitNumber}`}</div>`
+              : html`<div class="muted small">Sin tarjeta</div>`}</td>
             <td style="max-width:260px">${r.reason}</td>
             <td>${r.status === 'pendiente'
               ? html`<div class="actions">

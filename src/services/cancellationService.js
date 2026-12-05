@@ -16,6 +16,10 @@ function serializeRequest(row) {
       amount: row.amount_cents / 100,
       packageName: row.package_name,
       status: row.sale_status,
+      isFree: row.is_free === 1,
+      cardCode: row.card_code || null,
+      visitNumber: row.visit_number,
+      createdAt: row.sale_created_at,
     },
     employeeName: row.employee_name,
   };
@@ -27,9 +31,11 @@ export function createCancellationService(db, { saleService }) {
     'INSERT INTO cancellation_requests (sale_id, requested_by, reason, created_at) VALUES (?, ?, ?, ?)'
   );
   const baseSelect = `
-    SELECT r.*, s.folio, s.amount_cents, s.package_name, s.status AS sale_status, u.full_name AS employee_name
+    SELECT r.*, s.folio, s.amount_cents, s.package_name, s.status AS sale_status, s.is_free, s.visit_number,
+      s.created_at AS sale_created_at, c.code AS card_code, u.full_name AS employee_name
     FROM cancellation_requests r
     JOIN sales s ON s.id = r.sale_id
+    LEFT JOIN cards c ON c.id = s.card_id
     JOIN users u ON u.id = r.requested_by`;
   const getById = db.prepare(`${baseSelect} WHERE r.id = ?`);
   const listAll = db.prepare(`${baseSelect} ORDER BY CASE r.status WHEN 'pendiente' THEN 0 ELSE 1 END, r.id DESC LIMIT 200`);

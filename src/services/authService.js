@@ -21,8 +21,8 @@ export function publicUser(user) {
 export function createAuthService(db) {
   const findUser = db.prepare('SELECT * FROM users WHERE username = ? COLLATE NOCASE');
   const activeDeviceSession = db.prepare(
-    `SELECT s.token, s.user_id FROM sessions s
-     WHERE s.device_id = ? AND s.revoked = 0 AND s.expires_at > ?
+    `SELECT s.token, s.user_id, s.created_at, u.full_name FROM sessions s JOIN users u ON u.id = s.user_id
+     WHERE s.device_id = ? AND s.revoked = 0 AND s.expires_at > ? AND u.active = 1
      ORDER BY s.created_at DESC LIMIT 1`
   );
   const revokeToken = db.prepare('UPDATE sessions SET revoked = 1 WHERE token = ?');
@@ -56,7 +56,9 @@ export function createAuthService(db) {
       const now = new Date();
       const current = activeDeviceSession.get(deviceId, toLocalDateTime(now));
       if (current && current.user_id !== user.id) {
-        throw conflict(DEVICE_BUSY);
+        // Se dice de quién es la sesión y qué hacer (heurística 9). Solo se llega aquí con la contraseña correcta.
+        const since = String(current.created_at).slice(11, 16);
+        throw conflict(`${DEVICE_BUSY}: ${current.full_name} (desde las ${since}). Pídele que cierre sesión o usa otro equipo.`);
       }
       // El mismo usuario vuelve a entrar: se reemplaza su sesión anterior.
       revokeUserOnDevice.run(deviceId, user.id);

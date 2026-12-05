@@ -22,8 +22,8 @@ export default function CancelRequestPage(root) {
       <div class="two-col">
         <section class="card panel">
           <h2>Tus ventas recientes</h2>
-          <div class="search"><label class="sr-only" for="search">Buscar por folio</label>
-            <input class="input" id="search" type="search" placeholder="Buscar por folio de venta" autocomplete="off" /></div>
+          <div class="search"><label class="sr-only" for="search">Buscar por folio, paquete u hora</label>
+            <input class="input" id="search" type="search" placeholder="Buscar por folio, paquete u hora (ej. encerado, 14:3)" autocomplete="off" maxlength="40" /></div>
           <div data-list></div>
         </section>
         <section class="card panel" data-detail></section>
@@ -55,11 +55,11 @@ export default function CancelRequestPage(root) {
     if (state.loading) return render(box, Loading('Cargando tus ventas…'));
     if (state.error) return render(box, ErrorState(state.error));
     if (!state.sales.length) {
-      return render(box, state.search ? EmptyState('Sin resultados', `No encontramos ventas con el folio “${state.search}”.`) : EmptyState('Aún no tienes ventas registradas', 'Tus ventas aparecerán aquí para que puedas solicitar su cancelación.'));
+      return render(box, state.search ? EmptyState('Sin resultados', `No encontramos ventas que coincidan con “${state.search}”.`) : EmptyState('Aún no tienes ventas registradas', 'Tus ventas aparecerán aquí para que puedas solicitar su cancelación.'));
     }
     render(
       box,
-      html`<div class="table-wrap"><table class="table">
+      html`<div class="table-wrap"><table class="table" role="grid" aria-label="Tus ventas recientes. Usa Enter para elegir una venta.">
         <thead><tr><th>Folio</th><th>Hora</th><th>Paquete</th><th>Importe</th><th>Estado</th><th><span class="sr-only">Ticket</span></th></tr></thead>
         <tbody>${state.sales.map((s) => {
           const selectable = s.status === 'vigente';

@@ -49,15 +49,17 @@ export class SimplePdf {
     return this;
   }
 
-  toBuffer() {
+  // title y lang hacen el PDF más accesible: el lector de pantalla anuncia el título y lee en español.
+  toBuffer({ title = 'Documento', lang = 'es-MX' } = {}) {
     const content = this.ops.join('\n');
     const objects = [
-      '<< /Type /Catalog /Pages 2 0 R >>',
+      `<< /Type /Catalog /Pages 2 0 R /Lang (${encodeText(lang)}) /ViewerPreferences << /DisplayDocTitle true >> >>`,
       '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
       `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${this.width} ${this.height}] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>`,
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>',
       '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
       `<< /Length ${Buffer.byteLength(content, 'latin1')} >>\nstream\n${content}\nendstream`,
+      `<< /Title (${encodeText(title)}) /Producer (Autolavado POS) >>`,
     ];
     let pdf = '%PDF-1.4\n';
     const offsets = [];
@@ -68,7 +70,7 @@ export class SimplePdf {
     const xref = Buffer.byteLength(pdf, 'latin1');
     pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
     for (const off of offsets) pdf += `${String(off).padStart(10, '0')} 00000 n \n`;
-    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`;
+    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R /Info ${objects.length} 0 R >>\nstartxref\n${xref}\n%%EOF`;
     return Buffer.from(pdf, 'latin1');
   }
 }
@@ -122,5 +124,5 @@ export function buildTicketPdf(sale) {
   pdf.text('Ticket sin validez fiscal', cx, y, { size: 8, color: muted, align: 'center' });
   pdf.line(20, y + 14, W - 20, y + 14);
   pdf.text('Gracias por confiar en nuestro autolavado.', cx, y + 32, { size: 8, color: muted, align: 'center' });
-  return pdf.toBuffer();
+  return pdf.toBuffer({ title: `Ticket ${sale.folio} · Autolavado`, lang: 'es-MX' });
 }

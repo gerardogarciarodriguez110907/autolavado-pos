@@ -1045,7 +1045,7 @@ Interpretación: 66.5 está **ligeramente por debajo del promedio de la industri
 
 ### 8.4 Versión 1.1: correcciones implementadas a partir de la evaluación
 
-Con los hallazgos de la evaluación heurística y de las pruebas con los 5 participantes se publicó la **versión 1.1**. Cada corrección se verificó con pruebas automáticas de la API (`npm test`: **12 de 12 pasan**, 2 pruebas nuevas) y con **19 verificaciones automatizadas en el navegador** (Edge headless), sin errores de consola. Las capturas de `docs/img/` ya corresponden a la v1.1.
+Con los hallazgos de la evaluación heurística y de las pruebas con los 5 participantes se publicó la **versión 1.1**. Cada corrección se verificó con pruebas automáticas de la API (`npm test`: **15 de 15 pasan**) y con **26 verificaciones automatizadas en el navegador** (Edge headless), sin errores de consola. Las capturas de `docs/img/` ya corresponden a la v1.1.
 
 **Heurísticas: antes y después**
 
@@ -1056,13 +1056,13 @@ Con los hallazgos de la evaluación heurística y de las pruebas con los 5 parti
 | H3 | Control y libertad | ❌ | ✅ | **Cancelar un lavado gratuito devuelve el beneficio** a la tarjeta (sev. 4 resuelto). **Reimprimir/descargar ticket** desde el historial. Rechazar pide confirmación. El aviso de lavado gratis explica cómo cobrar otro paquete conservando el beneficio. | — |
 | H4 | Consistencia | ⚠️ | ✅ | Aprobar y rechazar se confirman igual. Promoción avisa de cambios sin guardar, igual que Paquetes. | — |
 | H5 | Prevención de errores | ⚠️ | ✅ | Confirmación antes de cambiar la promoción indicando cuántas tarjetas en curso cambian. El código de tarjeta acepta "al0001", "AL 0001" o "0001". Motivo de cancelación mínimo de 10 caracteres con contador. | — |
-| H6 | Reconocer antes que recordar | ⚠️ | ⚠️ | El corte ya no obliga a recordar el valor anterior (lista de cancelaciones). | Buscar ventas por paquete/hora; mostrar en Solicitudes si la venta tenía tarjeta. |
+| H6 | Reconocer antes que recordar | ⚠️ | ✅ | El corte ya no obliga a recordar el valor anterior (lista de cancelaciones). Las ventas se buscan por **folio, paquete u hora** ("encerado", "14:3"). Solicitudes muestra si la venta tenía **tarjeta** y si fue **lavado gratis**. Al teclear la tarjeta se ven sus visitas, las que faltan y la **fecha límite** del periodo. | — |
 | H7 | Flexibilidad y eficiencia | ❌ | ✅ | Atajos **1–6** para elegir paquete y **Ctrl+Enter** para confirmar. **Consulta automática** de la tarjeta al teclear 4 dígitos. Exportar reporte a **CSV/Excel** e **imprimir corte**. | — |
 | H8 | Estético y minimalista | ⚠️ | ✅ | Texto base de 15 px; mínimo 11.5–12 px (antes 9.5 px en el ticket). | — |
-| H9 | Recuperarse de errores | ⚠️ | ✅ | Con la pestaña equivocada: "Esta cuenta es de Empleado…" + botón **Cambiar a Empleado** (con contraseña incorrecta sigue el mensaje genérico, por seguridad). Los avisos de error duran 9 s y se pueden cerrar. | Decir quién tiene la sesión activa en el equipo. |
+| H9 | Recuperarse de errores | ⚠️ | ✅ | Con la pestaña equivocada: "Esta cuenta es de Empleado…" + botón **Cambiar a Empleado** (con contraseña incorrecta sigue el mensaje genérico, por seguridad). Los avisos de error duran 9 s y se pueden cerrar. "Ya hay una sesión activa en este equipo: **Ana García (desde las 09:15)**. Pídele que cierre sesión o usa otro equipo." | — |
 | H10 | Ayuda y documentación | ❌ | ✅ | Ayuda contextual **"¿Cómo funciona la tarjeta?"** en la venta y leyenda de atajos. | — |
 
-**Resultado:** v1.0 → 1 ✅ · 6 ⚠️ · 3 ❌ · v1.1 → **9 ✅ · 1 ⚠️ · 0 ❌**.
+**Resultado:** v1.0 → 1 ✅ · 6 ⚠️ · 3 ❌ · v1.1 → **10 ✅ · 0 ⚠️ · 0 ❌**.
 
 **Accesibilidad: antes y después**
 
@@ -1075,10 +1075,37 @@ Con los hallazgos de la evaluación heurística y de las pruebas con los 5 parti
 | 2.4.2 Título de página | — | ✅ | La pestaña muestra "Nueva venta · Autolavado", "Corte del día · Autolavado", etc. |
 | 2.1.2 / modales | ⚠️ | ✅ | El Tab queda atrapado dentro del diálogo. |
 | 4.1.3 Mensajes de estado | ⚠️ | ✅ | Región `aria-live` anuncia el estado de la tarjeta y el paquete elegido; errores con `role="alert"`. |
-| 4.1.2 Nombre, rol y valor | ⚠️ | ⚠️ | `aria-expanded`/`aria-controls` en el botón de menú; `aria-keyshortcuts` en los paquetes. Pendiente: `aria-selected` en filas de tabla. |
+| 4.1.2 Nombre, rol y valor | ⚠️ | ✅ | `aria-expanded`/`aria-controls` en el botón de menú; botones "Elegir: Paquete 3 · Encerado, $140" con nombre propio y `aria-keyshortcuts`; tabla de ventas con `role="grid"` para que `aria-selected` se anuncie. |
+| 2.1.1 Teclado (menú en móvil) | ⚠️ | ✅ | El menú lateral oculto en pantallas chicas queda `inert`: no recibe el foco hasta abrirlo. |
+| PDF del ticket | — | ✅ | Idioma `es-MX` y título "Ticket AV-0000 · Autolavado" en el documento. |
 | 2.3.3 Animaciones | ❌ | ✅ | Regla `prefers-reduced-motion`. |
 
-**Pendientes para la versión 1.2:** búsqueda de ventas por paquete u hora, indicar quién tiene la sesión activa en el equipo, filas de tabla accesibles para lector de pantalla y PDF etiquetado.
+**Pendientes:** ninguno de la evaluación. Funciones nuevas agregadas en la v1.1: botón **"Dar tarjeta nueva"** (asigna el siguiente número libre) y recuadro de **visitas, faltantes y plazo** de la tarjeta.
+
+### 8.5 Verificación de los 18 requerimientos funcionales
+
+| RF | Requerimiento | Estado | Cómo se verificó |
+|---|---|---|---|
+| RF-01 | Login por rol | ✅ | Prueba API "login" + navegador (rol equivocado) |
+| RF-02 | Una sesión por equipo | ✅ | Prueba API "login" (409 con nombre de quien la tiene) |
+| RF-03 | Cerrar sesión / expiración 12 h | ✅ | Prueba API "login" (logout libera el equipo) |
+| RF-04 | Catálogo con foto y precio | ✅ | Prueba "ventas…" + navegador |
+| RF-05 | Resumen antes de confirmar | ✅ | Navegador (atajos, Ctrl+Enter) |
+| RF-06 | Consultar tarjeta y sus estados | ✅ | Pruebas "ventas…", "periodo vencido", "consulta de tarjeta" |
+| RF-07 | Lavado gratuito automático | ✅ | Prueba "ventas… ciclo completo" + navegador |
+| RF-08 | Venta con folio AV-0000 | ✅ | Prueba "ventas…" |
+| RF-09 | Ticket: imprimir, PDF, nueva venta | ✅ | Prueba (PDF con idioma y título) + navegador (reimpresión) |
+| RF-10 | Solicitar cancelación con motivo | ✅ | Prueba "solicitud de cancelación" + motivo mínimo |
+| RF-11 | Aprobar / rechazar | ✅ | Prueba "solicitud de cancelación" + "beneficio restaurado" |
+| RF-12 | Corte del día | ✅ | Prueba (cancelaciones en el corte) + navegador |
+| RF-13 | Reporte por rango | ✅ | Prueba "reportes por rango" + CSV en navegador |
+| RF-14 | Ventas por empleado | ✅ | Prueba "solicitud de cancelación" (estados por venta) |
+| RF-15 | Paquetes con fotografía | ✅ | Prueba "CRUD de paquetes" |
+| RF-16 | Configurar promoción | ✅ | Prueba "promoción" + confirmación en navegador |
+| RF-17 | Empleados | ✅ | Prueba "empleados" |
+| RF-18 | Contador de pendientes en el menú | ✅ | Prueba (pending) + navegador |
+
+**Resultado:** 18 de 18 requerimientos funcionales cumplidos, 10 de 10 heurísticas, criterios WCAG 2.1 AA revisados en verde, `npm test` 15/15 y 26 verificaciones en navegador.
 
 **Correcciones en Jira:** las historias del backlog SCRUM-20, 21, 27, 32, 33 y 34 corresponden a estas correcciones; se pueden mover a un "Sprint 6 · Mejoras de UX" y marcar como *Done*.
 
@@ -1086,14 +1113,14 @@ Con los hallazgos de la evaluación heurística y de las pruebas con los 5 parti
 **Usabilidad y accesibilidad**
 - 5 evaluadores con perfiles distintos · 6 tareas · 100 % completadas, 77 % sin ayuda
 - SUS promedio: **66.5** (cajera 60 · joven 80 · dueño 70 · baja visión 55 · experta 67.5)
-- Nielsen v1.0: 1 ✅ · 6 ⚠️ · 3 ❌ → **v1.1: 9 ✅ · 1 ⚠️ · 0 ❌**
+- Nielsen v1.0: 1 ✅ · 6 ⚠️ · 3 ❌ → **v1.1: 10 ✅ · 0 ⚠️ · 0 ❌**
 - WCAG AA: contraste, foco visible, orden del foco y mensajes de estado corregidos en v1.1
 - Bug de severidad 4 corregido: cancelar un lavado gratis ya no hace perder el beneficio
 
 ### Guion
 "Para evaluar la usabilidad aplicamos el mismo guion de seis tareas con cinco perfiles muy distintos: una cajera con poca experiencia digital, un joven que trabaja con el teclado, el dueño del negocio, una usuaria con baja visión y una experta en UX. Todas las tareas se completaron, pero solo el 77 % sin ayuda. Las tareas con más problemas fueron la venta con tarjeta y la verificación del corte. El SUS promedio fue de 66.5, cerca del promedio de la industria de 68. Fue alto para el perfil tecnológico y bajo para los perfiles con poca experiencia o con discapacidad visual, lo que nos indica exactamente dónde mejorar.
 
-En la evaluación heurística el sistema cumple bien el lenguaje del negocio y el diseño, pero encontramos tres heurísticas que faltan. La más grave, de severidad 4: si se cancela un lavado gratuito, el cliente pierde su beneficio. También medimos el contraste: el texto gris y el botón naranja no llegan al 4.5 a 1 que exige WCAG. Con esos hallazgos sacamos la versión 1.1: corregimos el bug de severidad 4, agregamos atajos de teclado, consulta automática de la tarjeta, ayuda contextual, confirmaciones consistentes, cancelaciones visibles en el corte y exportación a Excel, y llevamos todos los colores al contraste AA. Pasamos de tres heurísticas reprobadas a ninguna, y todo quedó verificado con pruebas automáticas."
+En la evaluación heurística el sistema cumple bien el lenguaje del negocio y el diseño, pero encontramos tres heurísticas que faltan. La más grave, de severidad 4: si se cancela un lavado gratuito, el cliente pierde su beneficio. También medimos el contraste: el texto gris y el botón naranja no llegan al 4.5 a 1 que exige WCAG. Con esos hallazgos sacamos la versión 1.1: corregimos el bug de severidad 4, agregamos atajos de teclado, consulta automática de la tarjeta, ayuda contextual, confirmaciones consistentes, cancelaciones visibles en el corte y exportación a Excel, y llevamos todos los colores al contraste AA. Pasamos de tres heurísticas reprobadas a cumplir las diez, y todo quedó verificado con pruebas automáticas."
 
 ---
 

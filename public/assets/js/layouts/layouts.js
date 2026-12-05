@@ -76,6 +76,19 @@ export function adminLayout(root, active) {
     </div>`
   );
   const shell = $('.admin', root);
+  // En pantallas chicas el menú oculto no debe recibir el foco (WCAG 2.1.1 / 2.4.3).
+  const narrow = window.matchMedia('(max-width: 960px)');
+  const sidebar = $('.sidebar', root);
+  const menuBtn = $('[data-action=menu]', root);
+  const syncInert = () => {
+    const open = shell.classList.contains('menu-open');
+    sidebar.inert = narrow.matches && !open;
+    menuBtn?.setAttribute('aria-expanded', String(open));
+  };
+  narrow.addEventListener('change', syncInert);
+  const menuObserver = new MutationObserver(syncInert);
+  menuObserver.observe(shell, { attributes: true, attributeFilter: ['class'] });
+  syncInert();
   const offs = [
     on(root, 'click', '[data-action=logout]', logout),
     on(root, 'click', '[data-action=menu]', (_, btn) => btn.setAttribute('aria-expanded', String(shell.classList.toggle('menu-open')))),
@@ -87,7 +100,12 @@ export function adminLayout(root, active) {
     }
   });
   refreshPendingBadge(root);
-  return { outlet: $('[data-outlet]', root), cleanup: () => offs.forEach((f) => f()) };
+  return { outlet: $('[data-outlet]', root), cleanup: () => {
+      offs.forEach((f) => f());
+      menuObserver.disconnect();
+      narrow.removeEventListener('change', syncInert);
+    },
+  };
 }
 
 // Muestra el número de solicitudes pendientes en el menú lateral.

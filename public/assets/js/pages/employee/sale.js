@@ -95,7 +95,7 @@ export default function SalePage(root) {
             <p>${p.description}</p>
             <div class="foot">
               <span class="price">${formatMoney(p.price)}</span>
-              <button class="btn btn-secondary" type="button" data-choose="${p.id}" ${disabled ? 'disabled' : ''} aria-pressed="${isSel}" aria-keyshortcuts="${i < 9 ? i + 1 : ''}" title="${i < 9 ? `Atajo: tecla ${i + 1}` : ''}">${isSel ? 'Elegido' : 'Elegir'}</button>
+              <button class="btn btn-secondary" type="button" data-choose="${p.id}" ${disabled ? 'disabled' : ''} aria-pressed="${isSel}" aria-label="${isSel ? 'Elegido' : 'Elegir'}: ${p.name}, ${formatMoney(p.price)}" aria-keyshortcuts="${i < 9 ? i + 1 : ''}" title="${i < 9 ? `Atajo: tecla ${i + 1}` : ''}">${isSel ? 'Elegido' : 'Elegir'}</button>
             </div>
           </div>
         </article>`;

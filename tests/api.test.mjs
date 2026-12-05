@@ -86,7 +86,7 @@ test('login: credenciales incorrectas, rol equivocado y sesión activa en el equ
   other.cookies.set('al_device', c.cookies.get('al_device'));
   r = await other.login('luis.mendoza', 'empleado123');
   assert.equal(r.status, 409);
-  assert.equal(r.data.error, 'Ya hay una sesión activa en este equipo');
+  assert.match(r.data.error, /^Ya hay una sesión activa en este equipo: Ana García \(desde las \d{2}:\d{2}\)/);
 
   r = await c.post('/api/auth/logout');
   assert.equal(r.status, 200);
@@ -414,4 +414,31 @@ test('dar tarjeta nueva: asigna el siguiente número libre y la primera venta cu
   assert.equal((await adm.post('/api/cards')).status, 403, 'solo la caja entrega tarjetas');
   await adm.post('/api/auth/logout');
   await c.post('/api/auth/logout');
+});
+
+test('al 100: búsqueda por paquete u hora, tarjeta en solicitudes y PDF con idioma y título', async () => {
+  const emp = new Client();
+  await emp.login('luis.mendoza', 'empleado123');
+  const pk = (await emp.get('/api/packages')).data.packages;
+  const sale = (await emp.post('/api/sales', { packageId: pk[2].id, hasCard: true, cardCode: 'AL-0950' })).data.sale;
+
+  let found = (await emp.get('/api/sales/mine?search=encerado')).data.sales;
+  assert.ok(found.some((s) => s.id === sale.id), 'encuentra por nombre de paquete');
+  const hour = sale.createdAt.slice(11, 16);
+  found = (await emp.get(`/api/sales/mine?search=${encodeURIComponent(hour)}`)).data.sales;
+  assert.ok(found.some((s) => s.id === sale.id), 'encuentra por hora');
+  found = (await emp.get('/api/sales/mine?search=%25')).data.sales;
+  assert.ok(Array.isArray(found), 'los comodines no rompen la búsqueda');
+
+  const req = (await emp.post('/api/cancellations', { saleId: sale.id, reason: 'Se registró con la tarjeta equivocada.' })).data.request;
+  assert.equal(req.sale.cardCode, 'AL-0950');
+  assert.equal(req.sale.isFree, false);
+  assert.equal(req.sale.visitNumber, 1);
+
+  const pdf = await emp.get(`/api/sales/${sale.id}/ticket.pdf`);
+  const text = pdf.data.toString('latin1');
+  assert.match(text, /\/Lang \(es-MX\)/);
+  assert.ok(text.includes(`/Title (Ticket ${sale.folio}`), "el PDF lleva el título del ticket");
+  assert.match(text, /\/Info \d+ 0 R/);
+  await emp.post('/api/auth/logout');
 });

@@ -98,6 +98,11 @@ set PORT=3001 && npm start       # CMD
 - Corte del día con ventas canceladas, monto excluido y quién aprobó; botón para imprimir el corte. Reporte por rango exportable a CSV (Excel).
 - Confirmación al rechazar solicitudes y al cambiar la promoción cuando hay tarjetas en curso; aviso de cambios sin guardar en Promoción.
 - Motivo de cancelación con mínimo de 10 caracteres y contador; reimpresión del ticket desde el historial.
+- Botón **"Dar tarjeta nueva"**: asigna el siguiente número libre (`AL-0000`) y la primera venta cuenta como visita 1.
+- Al teclear la tarjeta se ven sus visitas del periodo, las que faltan para el lavado gratis, el plazo con fecha límite y sus visitas totales.
+- Búsqueda de ventas por folio, paquete u hora; las solicitudes muestran si la venta tenía tarjeta o fue lavado gratis.
+- El aviso de "sesión activa en este equipo" dice de quién es y desde qué hora.
+- Ticket PDF con idioma y título; menú lateral en móvil fuera del orden del foco mientras está cerrado.
 - Accesibilidad WCAG 2.1 AA: colores con contraste ≥ 4.5:1, foco visible, foco dentro de los diálogos, título por pantalla, anuncios para lector de pantalla y `prefers-reduced-motion`.
 
 ## Estructura del proyecto
