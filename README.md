@@ -9,7 +9,7 @@ Incluye un backend en Node.js, una base de datos SQLite real y un frontend web m
 2. Clona el repositorio y entra a la carpeta:
 
    ```powershell
-   git clone https://github.com/<tu-usuario>/autolavado-pos.git
+   git clone https://github.com/gerardogarciarodriguez110907/autolavado-pos.git
    cd autolavado-pos
    ```
 
