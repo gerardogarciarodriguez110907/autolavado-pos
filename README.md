@@ -3,6 +3,26 @@
 Aplicación web completa, construida a partir del diseño de Figma ("Sin título", 31 pantallas y sus variantes).
 Incluye un backend en Node.js, una base de datos SQLite real y un frontend web modular. No necesita instalar dependencias.
 
+## Instalar en otra computadora (desde GitHub)
+
+1. Instala **Git** (https://git-scm.com) y **Node.js 22.13 o superior** (LTS de https://nodejs.org).
+2. Clona el repositorio y entra a la carpeta:
+
+   ```powershell
+   git clone https://github.com/<tu-usuario>/autolavado-pos.git
+   cd autolavado-pos
+   ```
+
+3. Inicia el sistema (no hace falta `npm install`: no tiene dependencias):
+
+   ```powershell
+   npm start
+   ```
+
+4. Abre **http://localhost:3000**. La primera vez se crea sola la base de datos `data/autolavado.db` con los paquetes y los usuarios iniciales (tabla de abajo). Para tener ventas de ejemplo: `npm run seed:demo`.
+
+> La base de datos **no** se sube a GitHub (`data/` está en `.gitignore`): cada computadora tiene sus propias ventas. Para llevar los datos de una computadora a otra, copia el archivo `data/autolavado.db` (y la carpeta `data/uploads/` si cargaste fotos) con el sistema detenido.
+
 ## Requisitos
 
 - **Node.js 22.13 o superior** (se recomienda la versión LTS de https://nodejs.org).
