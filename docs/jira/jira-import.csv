@@ -1,0 +1,31 @@
+Issue Type,Summary,Description,Epic Name,Epic Link,Story Points,Sprint,Labels,Priority
+Epic,Autenticación y sesiones,"Inicio de sesión por rol, sesión por equipo, cierre y expiración de sesión.",Autenticación y sesiones,,,,,High
+Epic,Venta de paquetes y ticket,"Catálogo, resumen, registro de venta con folio y ticket digital/PDF.",Venta de paquetes y ticket,,,,,High
+Epic,Programa de lealtad,"Tarjetas AL-0000, conteo de visitas, lavado gratuito y configuración de la promoción.",Programa de lealtad,,,,,High
+Epic,Cancelaciones,"Solicitud por el empleado y aprobación/rechazo por el administrador.",Cancelaciones,,,,,Medium
+Epic,Reportes y corte,"Corte del día, reporte por rango y ventas por empleado.",Reportes y corte,,,,,Medium
+Epic,Catálogos,"Gestión de paquetes y empleados.",Catálogos,,,,,Medium
+Epic,"Calidad, seguridad y UX","Pruebas, seguridad, accesibilidad y mejoras de usabilidad.","Calidad, seguridad y UX",,,,,Medium
+Story,Iniciar sesión como empleado,"Como empleado quiero iniciar sesión con mi usuario para registrar ventas a mi nombre. CA: pestañas Empleado/Admin; error 'Usuario o contraseña incorrectos'; rol incorrecto rechazado.",,Autenticación y sesiones,3,Sprint 1,auth,High
+Story,Bloquear segunda sesión en el mismo equipo,"Como administrador quiero que un equipo no tenga dos sesiones de usuarios distintos. CA: mensaje 'Ya hay una sesión activa en este equipo'.",,Autenticación y sesiones,3,Sprint 1,auth,Medium
+Story,Ver catálogo de paquetes,"Como empleado quiero ver los paquetes con foto y precio. CA: tarjetas con imagen, descripción y precio MXN; estado vacío.",,Venta de paquetes y ticket,2,Sprint 2,venta,High
+Story,Confirmar venta con folio,"Como empleado quiero confirmar la venta y obtener un folio. CA: folio AV-0000; resumen previo; botón deshabilitado sin paquete.",,Venta de paquetes y ticket,5,Sprint 2,venta,High
+Story,Imprimir o descargar ticket PDF,"Como empleado quiero imprimir o descargar el ticket. CA: Imprimir, Descargar PDF, Nueva venta.",,Venta de paquetes y ticket,3,Sprint 2,venta,Medium
+Story,Consultar tarjeta de promoción,"Como empleado quiero consultar la tarjeta del cliente. CA: formato AL-0000; visitas y días restantes; estados nueva/vigente/vencida/ciclo completado.",,Programa de lealtad,5,Sprint 3,promocion,High
+Story,Aplicar lavado gratuito automático,"Como cliente frecuente quiero que mi lavado gratis se aplique solo. CA: en la visita N se elige el paquete más económico a $0 y se bloquean los demás.",,Programa de lealtad,8,Sprint 3,promocion,High
+Story,Configurar promoción,"Como administrador quiero configurar visitas y periodo. CA: visitas 2–20, días 1–365, vista previa en vivo.",,Programa de lealtad,3,Sprint 3,promocion,Medium
+Story,Solicitar cancelación de venta,"Como empleado quiero solicitar la cancelación de una venta mía con motivo. CA: búsqueda por folio; motivo obligatorio; estado Pendiente.",,Cancelaciones,5,Sprint 4,cancelacion,Medium
+Story,Aprobar o rechazar cancelaciones,"Como administrador quiero resolver cancelaciones. CA: filtro por estado; confirmación; aprobada = fuera de ingresos.",,Cancelaciones,5,Sprint 4,cancelacion,Medium
+Story,Corte del día,"Como administrador quiero el corte del día. CA: ingresos, paquetes, lavados gratis y desglose por empleado.",,Reportes y corte,5,Sprint 4,reportes,High
+Story,Reporte por rango de fechas,"Como administrador quiero un reporte por rango. CA: valida rango; máximo 1 año; total general.",,Reportes y corte,3,Sprint 4,reportes,Medium
+Story,Ventas por empleado,"Como administrador quiero ver las ventas por empleado. CA: detalle y estado de cada venta.",,Reportes y corte,3,Sprint 4,reportes,Medium
+Story,Gestionar paquetes con fotografía,"Como administrador quiero dar de alta paquetes con foto. CA: JPG/PNG/WEBP ≤ 3 MB; nombre único; precio histórico conservado.",,Catálogos,5,Sprint 5,catalogos,Medium
+Story,Gestionar empleados,"Como administrador quiero gestionar empleados. CA: usuario único; teléfono de 10 dígitos; la baja revoca sesiones.",,Catálogos,5,Sprint 5,catalogos,Medium
+Story,Pruebas de integración de la API,"Como equipo queremos pruebas automatizadas. CA: 10 escenarios con npm test.",,"Calidad, seguridad y UX",5,Sprint 5,calidad,Medium
+Story,Aviso de cambios sin guardar,"Como usuario quiero una advertencia al salir de un formulario con cambios sin guardar. CA: diálogo de confirmación.",,"Calidad, seguridad y UX",2,Sprint 5,ux,Low
+Bug,Restaurar beneficio al cancelar un lavado gratuito,"Hallazgo de usabilidad (H3, sev. 4): al aprobar la cancelación de una venta gratuita la tarjeta queda en reinicio y el cliente pierde el beneficio.",,Programa de lealtad,3,,ux,Highest
+Story,Mensaje específico para rol equivocado en login,"Hallazgo H9 (sev. 3): con la pestaña equivocada sale 'Usuario o contraseña incorrectos'.",,Autenticación y sesiones,2,,ux,High
+Story,Confirmar cambios de promoción que afectan tarjetas en curso,"Hallazgo H5 (sev. 3).",,Programa de lealtad,3,,ux,High
+Story,Mejorar contraste y foco visible (WCAG AA),"Hallazgo WCAG 1.4.3 / 1.4.11 / 2.4.7 (sev. 3).",,"Calidad, seguridad y UX",3,,accesibilidad,High
+Story,Atajos de teclado y conservación del foco en venta,"Hallazgo H7 (sev. 3).",,"Calidad, seguridad y UX",3,,ux,Medium
+Story,Cancelaciones del día y exportación del corte,"Hallazgo H1/H6/H7 (sev. 2).",,Reportes y corte,3,,ux,Medium
