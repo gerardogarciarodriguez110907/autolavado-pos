@@ -1,0 +1,2092 @@
+{
+  "meta": {
+    "axe": "4.14.1",
+    "date": "2026-12-06T16:46:39.912Z",
+    "base": "http://127.0.0.1:3130"
+  },
+  "states": [
+    {
+      "id": "01-login",
+      "label": "Inicio de sesión",
+      "url": "/login",
+      "violations": [],
+      "incomplete": [],
+      "passes": 24,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "button-name",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 39,
+      "title": "Sistema de Punto de Venta para Autolavado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Sistema de Punto de Venta para Autolavado"
+    },
+    {
+      "id": "02-login-error",
+      "label": "Inicio de sesión · error de rol",
+      "url": "/login",
+      "violations": [],
+      "incomplete": [],
+      "passes": 25,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "avoid-inline-spacing",
+        "button-name",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 38,
+      "title": "Sistema de Punto de Venta para Autolavado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Sistema de Punto de Venta para Autolavado"
+    },
+    {
+      "id": "03-login-vacio",
+      "label": "Inicio de sesión · campos vacíos",
+      "url": "/login",
+      "violations": [],
+      "incomplete": [],
+      "passes": 24,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-required-parent",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "button-name",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 39,
+      "title": "Sistema de Punto de Venta para Autolavado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Sistema de Punto de Venta para Autolavado"
+    },
+    {
+      "id": "04-venta",
+      "label": "Nueva venta",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 13,
+          "targets": [
+            "article:nth-child(1)",
+            "button[data-choose=\"1\"]",
+            "article:nth-child(2)",
+            "button[data-choose=\"2\"]",
+            "article:nth-child(3)"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 23,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 40,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "05-venta-tarjeta",
+      "label": "Nueva venta · tarjeta vigente con avance",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 12,
+          "targets": [
+            "article:nth-child(1)",
+            "button[data-choose=\"1\"]",
+            "article:nth-child(2)",
+            "button[data-choose=\"2\"]",
+            ".is-selected"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 28,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "definition-list",
+        "dlitem",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 35,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "06-venta-gratis",
+      "label": "Nueva venta · lavado gratuito + ayuda abierta",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 7,
+          "targets": [
+            ".is-selected",
+            "button[data-choose=\"2\"]",
+            "button[data-choose=\"3\"]",
+            "button[data-choose=\"4\"]",
+            "button[data-choose=\"5\"]"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 30,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "definition-list",
+        "dlitem",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "label",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 33,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "07-venta-codigo-invalido",
+      "label": "Nueva venta · código no válido",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 13,
+          "targets": [
+            "article:nth-child(1)",
+            "button[data-choose=\"1\"]",
+            "article:nth-child(2)",
+            "button[data-choose=\"2\"]",
+            "article:nth-child(3)"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 28,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "label",
+        "link-name",
+        "list",
+        "listitem",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 35,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "08-ticket",
+      "label": "Ticket digital (modal)",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 12,
+          "targets": [
+            "article:nth-child(1)",
+            "button[data-choose=\"1\"]",
+            ".is-selected",
+            "article:nth-child(3)",
+            "button[data-choose=\"3\"]"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 25,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "definition-list",
+        "dlitem",
+        "document-title",
+        "duplicate-id-aria",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 38,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "09-cancelacion",
+      "label": "Solicitar cancelación",
+      "url": "/venta/cancelacion",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".pill-pendiente"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.7 (foreground color: #9a7b41, background color: #fff6e4, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 29,
+          "targets": [
+            "tr[data-sale=\"302\"]",
+            "tr[data-sale=\"301\"]",
+            "tr[data-sale=\"300\"]",
+            "tr[data-sale=\"299\"]",
+            "tr[data-sale=\"298\"]"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-selected"
+        }
+      ],
+      "passes": 28,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label-content-name-mismatch",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 35,
+      "title": "Solicitar cancelación de venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Solicitar cancelación de venta"
+    },
+    {
+      "id": "10-cancelacion-error",
+      "label": "Solicitar cancelación · error de validación",
+      "url": "/venta/cancelacion",
+      "violations": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".pill-pendiente"
+          ],
+          "summary": "Fix any of the following:\n  Element has insufficient color contrast of 3.7 (foreground color: #9a7b41, background color: #fff6e4, font size: 9.4pt (12.5px), font weight: normal). Expected contrast ratio of 4.5:1"
+        }
+      ],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 29,
+          "targets": [
+            "tr[data-sale=\"302\"]",
+            "tr[data-sale=\"301\"]",
+            "tr[data-sale=\"300\"]",
+            "tr[data-sale=\"299\"]",
+            "tr[data-sale=\"298\"]"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-selected"
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".back-link"
+          ],
+          "summary": "Fix any of the following:\n  Element's background color could not be determined because it is overlapped by another element"
+        }
+      ],
+      "passes": 28,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-required-children",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label-content-name-mismatch",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 35,
+      "title": "Solicitar cancelación de venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Solicitar cancelación de venta"
+    },
+    {
+      "id": "11-movil-venta",
+      "label": "Nueva venta · móvil 390 px",
+      "url": "/venta",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 13,
+          "targets": [
+            "article:nth-child(1)",
+            "button[data-choose=\"1\"]",
+            "article:nth-child(2)",
+            "button[data-choose=\"2\"]",
+            "article:nth-child(3)"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is ignored while empty: aria-disabled"
+        }
+      ],
+      "passes": 23,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label-content-name-mismatch",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "summary-name"
+      ],
+      "inapplicable": 40,
+      "title": "Nueva venta · Autolavado",
+      "lang": "es-MX",
+      "h1": "Nueva venta"
+    },
+    {
+      "id": "12-corte",
+      "label": "Corte del día",
+      "url": "/admin/corte",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 41,
+      "title": "Corte del día · Autolavado",
+      "lang": "es-MX",
+      "h1": "Corte del día"
+    },
+    {
+      "id": "13-reportes",
+      "label": "Reportes",
+      "url": "/admin/reportes",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 41,
+      "title": "Reportes · Autolavado",
+      "lang": "es-MX",
+      "h1": "Reportes"
+    },
+    {
+      "id": "14-ventas-empleado",
+      "label": "Ventas por empleado",
+      "url": "/admin/ventas-empleado",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 21,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 42,
+      "title": "Ventas por empleado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Ventas por empleado"
+    },
+    {
+      "id": "15-solicitudes",
+      "label": "Solicitudes de cancelación",
+      "url": "/admin/solicitudes",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".badge",
+            "#status-filter"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 41,
+      "title": "Solicitudes de cancelación · Autolavado",
+      "lang": "es-MX",
+      "h1": "Solicitudes de cancelación"
+    },
+    {
+      "id": "16-solicitudes-rechazo",
+      "label": "Solicitudes · confirmar rechazo (modal)",
+      "url": "/admin/solicitudes",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".badge",
+            "#status-filter"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 25,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 38,
+      "title": "Solicitudes de cancelación · Autolavado",
+      "lang": "es-MX",
+      "h1": "Solicitudes de cancelación"
+    },
+    {
+      "id": "17-paquetes",
+      "label": "Paquetes",
+      "url": "/admin/paquetes",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 20,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 43,
+      "title": "Paquetes · Autolavado",
+      "lang": "es-MX",
+      "h1": "Paquetes"
+    },
+    {
+      "id": "18-paquete-editar",
+      "label": "Editar paquete",
+      "url": "/admin/paquetes/3",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 25,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-command-name",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "image-alt",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 38,
+      "title": "Editar paquete · Autolavado",
+      "lang": "es-MX",
+      "h1": "Editar paquete"
+    },
+    {
+      "id": "19-promocion",
+      "label": "Promoción",
+      "url": "/admin/promocion",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 19,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 44,
+      "title": "Promoción · Autolavado",
+      "lang": "es-MX",
+      "h1": "Promoción"
+    },
+    {
+      "id": "20-promocion-confirmar",
+      "label": "Promoción · confirmar cambio (modal)",
+      "url": "/admin/promocion",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive"
+      ],
+      "inapplicable": 41,
+      "title": "Promoción · Autolavado",
+      "lang": "es-MX",
+      "h1": "Promoción"
+    },
+    {
+      "id": "21-empleados",
+      "label": "Empleados",
+      "url": "/admin/empleados",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 19,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "html-has-lang",
+        "html-lang-valid",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 44,
+      "title": "Empleados · Autolavado",
+      "lang": "es-MX",
+      "h1": "Empleados"
+    },
+    {
+      "id": "22-empleado-nuevo",
+      "label": "Nuevo empleado",
+      "url": "/admin/empleados/nuevo",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".badge",
+            "#f-shift"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name"
+      ],
+      "inapplicable": 41,
+      "title": "Registrar empleado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Registrar empleado"
+    },
+    {
+      "id": "23-empleado-validacion",
+      "label": "Nuevo empleado · errores de validación",
+      "url": "/admin/empleados/nuevo",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 2,
+          "targets": [
+            ".badge",
+            "#f-shift"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 25,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-deprecated-role",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-required-attr",
+        "aria-roles",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "autocomplete-valid",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "select-name"
+      ],
+      "inapplicable": 38,
+      "title": "Registrar empleado · Autolavado",
+      "lang": "es-MX",
+      "h1": "Registrar empleado"
+    },
+    {
+      "id": "24-movil-corte",
+      "label": "Corte del día · móvil 390 px (menú cerrado)",
+      "url": "/admin/corte",
+      "violations": [],
+      "incomplete": [],
+      "passes": 21,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 42,
+      "title": "Corte del día · Autolavado",
+      "lang": "es-MX",
+      "h1": "Corte del día"
+    },
+    {
+      "id": "25-movil-menu",
+      "label": "Corte del día · móvil 390 px (menú abierto)",
+      "url": "/admin/corte",
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "aria-valid-attr-value",
+          "impact": "critical",
+          "tags": [
+            "wcag2a",
+            "wcag412"
+          ],
+          "help": "ARIA attributes must conform to valid values",
+          "nodes": 1,
+          "targets": [
+            ".is-active"
+          ],
+          "summary": "Fix all of the following:\n  ARIA attribute value is invalid and will be treated as \"aria-current=true\": aria-current=\"\"page\"\""
+        },
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "tags": [
+            "wcag2aa",
+            "wcag143"
+          ],
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": 1,
+          "targets": [
+            ".badge"
+          ],
+          "summary": "Fix any of the following:\n  Element content is too short to determine if it is actual text content"
+        }
+      ],
+      "passes": 22,
+      "passIds": [
+        "aria-allowed-attr",
+        "aria-conditional-attr",
+        "aria-hidden-body",
+        "aria-hidden-focus",
+        "aria-prohibited-attr",
+        "aria-valid-attr-value",
+        "aria-valid-attr",
+        "avoid-inline-spacing",
+        "button-name",
+        "bypass",
+        "color-contrast",
+        "document-title",
+        "duplicate-id-aria",
+        "form-field-multiple-labels",
+        "html-has-lang",
+        "html-lang-valid",
+        "label",
+        "link-name",
+        "meta-viewport",
+        "nested-interactive",
+        "td-headers-attr",
+        "th-has-data-cells"
+      ],
+      "inapplicable": 41,
+      "title": "Corte del día · Autolavado",
+      "lang": "es-MX",
+      "h1": "Corte del día"
+    }
+  ],
+  "manual": {
+    "keyboard": [
+      {
+        "id": "01-login",
+        "stops": 2,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [],
+        "order": [
+          "password",
+          "Ingresar"
+        ]
+      },
+      {
+        "id": "04-venta",
+        "stops": 14,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "VENTA DE PAQUETES (123×14)",
+          "Solicitar cancelación de venta (190×21)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "VENTA DE PAQUETES",
+          "Cerrar sesión",
+          "Elegir: Paquete 1 · Lavado express, $80",
+          "Elegir: Paquete 2 · Lavado y aspirado, $",
+          "Elegir: Paquete 3 · Encerado, $140",
+          "Elegir: Paquete 4 · Llantas, $160",
+          "Elegir: Paquete 5 · Interior, $200",
+          "Elegir: Paquete 6 · Completo, $250",
+          "Sí",
+          "No",
+          "Dar tarjeta nueva",
+          "¿Cómo funciona la tarjeta?",
+          "Solicitar cancelación de venta"
+        ]
+      },
+      {
+        "id": "09-cancelacion",
+        "stops": 66,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "Volver a la venta (116×17)",
+          "Ver ticket AV-0303 (41×21)",
+          "Ver ticket AV-0302 (41×21)",
+          "Ver ticket AV-0301 (41×21)",
+          "Ver ticket AV-0300 (41×21)",
+          "Ver ticket AV-0299 (41×21)",
+          "Ver ticket AV-0298 (41×21)",
+          "Ver ticket AV-0297 (41×21)",
+          "Ver ticket AV-0294 (41×21)",
+          "Ver ticket AV-0292 (41×21)",
+          "Ver ticket AV-0290 (41×21)",
+          "Ver ticket AV-0289 (41×21)",
+          "Ver ticket AV-0287 (41×21)",
+          "Ver ticket AV-0284 (41×21)",
+          "Ver ticket AV-0283 (41×21)",
+          "Ver ticket AV-0282 (41×21)",
+          "Ver ticket AV-0281 (41×21)",
+          "Ver ticket AV-0279 (41×21)",
+          "Ver ticket AV-0276 (41×21)",
+          "Ver ticket AV-0274 (41×21)",
+          "Ver ticket AV-0272 (41×21)",
+          "Ver ticket AV-0267 (41×21)",
+          "Ver ticket AV-0265 (41×21)",
+          "Ver ticket AV-0264 (41×21)",
+          "Ver ticket AV-0258 (41×21)",
+          "Ver ticket AV-0256 (41×21)",
+          "Ver ticket AV-0255 (41×21)",
+          "Ver ticket AV-0253 (41×21)",
+          "Ver ticket AV-0251 (41×21)",
+          "Ver ticket AV-0248 (41×21)",
+          "Ver ticket AV-0244 (41×21)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "Cerrar sesión",
+          "Volver a la venta",
+          "search",
+          "AV-0303 10:46 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0303",
+          "AV-0302 10:46 Encerado $140 Vigente Tick",
+          "Ver ticket AV-0302",
+          "AV-0301 10:46 Encerado $140 Vigente Tick",
+          "Ver ticket AV-0301",
+          "AV-0300 10:46 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0300",
+          "AV-0299 10:46 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0299",
+          "AV-0298 10:46 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0298",
+          "AV-0297 10:46 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0297",
+          "AV-0294 08:00 Interior $200 Pendiente Ti",
+          "Ver ticket AV-0294",
+          "AV-0292 18:34 Encerado $140 Vigente Tick",
+          "Ver ticket AV-0292",
+          "AV-0290 18:08 Interior $200 Vigente Tick",
+          "Ver ticket AV-0290",
+          "AV-0289 18:02 Completo $250 Vigente Tick",
+          "Ver ticket AV-0289",
+          "AV-0287 17:34 Lavado express $80 Vigente",
+          "Ver ticket AV-0287",
+          "AV-0284 16:52 Interior $200 Vigente Tick",
+          "Ver ticket AV-0284",
+          "AV-0283 16:35 Lavado express $80 Vigente",
+          "Ver ticket AV-0283",
+          "AV-0282 16:23 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0282",
+          "AV-0281 16:08 Encerado $140 Vigente Tick",
+          "Ver ticket AV-0281",
+          "AV-0279 15:48 Llantas $160 Vigente Ticke",
+          "Ver ticket AV-0279",
+          "AV-0276 15:08 Llantas $160 Vigente Ticke",
+          "Ver ticket AV-0276",
+          "AV-0274 14:38 Completo $250 Vigente Tick",
+          "Ver ticket AV-0274",
+          "AV-0272 14:16 Interior $200 Vigente Tick",
+          "Ver ticket AV-0272",
+          "AV-0267 13:11 Encerado $140 Vigente Tick",
+          "Ver ticket AV-0267",
+          "AV-0265 12:44 Completo $250 Vigente Tick",
+          "Ver ticket AV-0265",
+          "AV-0264 12:31 Lavado y aspirado $100 Vig",
+          "Ver ticket AV-0264",
+          "AV-0258 11:11 Lavado express $80 Vigente",
+          "Ver ticket AV-0258",
+          "AV-0256 10:40 Completo $250 Vigente Tick",
+          "Ver ticket AV-0256",
+          "AV-0255 10:27 Completo $250 Vigente Tick",
+          "Ver ticket AV-0255",
+          "AV-0253 10:06 Llantas $160 Vigente Ticke",
+          "Ver ticket AV-0253",
+          "AV-0251 09:36 Interior $200 Vigente Tick",
+          "Ver ticket AV-0251",
+          "AV-0248 08:53 Completo $250 Vigente Tick",
+          "Ver ticket AV-0248",
+          "AV-0244 08:07 Completo $250 Vigente Tick",
+          "Ver ticket AV-0244",
+          "reason",
+          "Enviar solicitud"
+        ]
+      },
+      {
+        "id": "12-corte",
+        "stops": 12,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "Cerrar sesión (87×21)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "Corte del día",
+          "Reportes",
+          "Ventas por empleado",
+          "Solicitudes de cancelación 2",
+          "Paquetes",
+          "Promoción",
+          "Empleados",
+          "Cerrar sesión",
+          "2026-12-06",
+          "2026-12-06",
+          "Imprimir corte"
+        ]
+      },
+      {
+        "id": "15-solicitudes",
+        "stops": 14,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "Cerrar sesión (87×21)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "Corte del día",
+          "Reportes",
+          "Ventas por empleado",
+          "Solicitudes de cancelación 2",
+          "Paquetes",
+          "Promoción",
+          "Empleados",
+          "Cerrar sesión",
+          "Pendiente Aprobada Rechazada Todas",
+          "Aprobar",
+          "Rechazar",
+          "Aprobar",
+          "Rechazar"
+        ]
+      },
+      {
+        "id": "19-promocion",
+        "stops": 12,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "Cerrar sesión (87×21)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "Corte del día",
+          "Reportes",
+          "Ventas por empleado",
+          "Solicitudes de cancelación 2",
+          "Paquetes",
+          "Promoción",
+          "Empleados",
+          "Cerrar sesión",
+          "5",
+          "30",
+          "Guardar promoción"
+        ]
+      },
+      {
+        "id": "22-empleado-nuevo",
+        "stops": 19,
+        "invisible": [],
+        "positiveTabindex": 0,
+        "smallTargets": [
+          "Cerrar sesión (87×21)",
+          "Volver a empleados (134×17)"
+        ],
+        "order": [
+          "AUTOLAVADO Punto de venta",
+          "Corte del día",
+          "Reportes",
+          "Ventas por empleado",
+          "Solicitudes de cancelación 2",
+          "Paquetes",
+          "Promoción",
+          "Empleados",
+          "Cerrar sesión",
+          "Volver a empleados",
+          "username",
+          "password",
+          "fullName",
+          "phone",
+          "2026-12-06",
+          "2026-12-06",
+          "Selecciona el turno Matutino Vespertino",
+          "Cancelar",
+          "Registrar empleado"
+        ]
+      }
+    ],
+    "reflow": [
+      {
+        "id": "venta",
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": [],
+        "pass": true
+      },
+      {
+        "id": "cancelacion",
+        "scrollWidth": 583,
+        "clientWidth": 320,
+        "overflow": [
+          "section.card",
+          "h2",
+          "div.search",
+          "input.input",
+          "div",
+          "div.table-wrap"
+        ],
+        "pass": false
+      },
+      {
+        "id": "corte",
+        "scrollWidth": 379,
+        "clientWidth": 320,
+        "overflow": [
+          "div.card",
+          "div.table-wrap",
+          "aside.info-card",
+          "h3",
+          "p",
+          "p"
+        ],
+        "pass": false
+      },
+      {
+        "id": "reportes",
+        "scrollWidth": 359,
+        "clientWidth": 320,
+        "overflow": [
+          "button.btn"
+        ],
+        "pass": false
+      },
+      {
+        "id": "empleados",
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "overflow": [],
+        "pass": true
+      }
+    ],
+    "spacing": [
+      {
+        "id": "venta",
+        "clipped": [],
+        "hscroll": false,
+        "pass": true
+      },
+      {
+        "id": "cancelacion",
+        "clipped": [
+          "label.sr-only \"Buscar por folio, paquete u ho\"",
+          "span.sr-only \"Ticket\""
+        ],
+        "hscroll": false,
+        "pass": false
+      },
+      {
+        "id": "corte",
+        "clipped": [
+          "label.sr-only \"Fecha del corte\""
+        ],
+        "hscroll": false,
+        "pass": false
+      },
+      {
+        "id": "solicitudes",
+        "clipped": [
+          "label.sr-only \"Filtrar por estado\""
+        ],
+        "hscroll": false,
+        "pass": false
+      }
+    ],
+    "zoom": [
+      {
+        "id": "venta",
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "hasMain": true,
+        "menuToggle": false,
+        "pass": true
+      },
+      {
+        "id": "corte",
+        "scrollWidth": 640,
+        "clientWidth": 640,
+        "hasMain": true,
+        "menuToggle": true,
+        "pass": true
+      }
+    ],
+    "nonText": {
+      "inputBorder": "rgb(224, 134, 138)",
+      "inputBorderRatio": 2.49,
+      "focusOutline": "rgb(31, 45, 61) 3px",
+      "focusRatio": 13.17,
+      "primaryBtn": "rgb(194, 76, 20)",
+      "primaryBtnRatio": 4.56,
+      "primaryText": 4.84
+    },
+    "motion": {
+      "reducedMotionRule": true,
+      "orientationLock": false
+    },
+    "misc": {
+      "loginEmptyErrors": {
+        "invalid": [],
+        "described": true,
+        "focus": "username"
+      },
+      "ventaShortcuts": {
+        "hasHelp": true,
+        "kbd": 4
+      },
+      "liveCard": "Tarjeta AL-0901: 2 de 5 visitas.",
+      "ticketFocus": {
+        "modal": true,
+        "ariaModal": "true",
+        "labelled": true,
+        "focus": "Nueva venta"
+      },
+      "ticketTrap": true,
+      "ticketEscReturn": {
+        "closed": true,
+        "focus": "BODY AUTOLAVADOPunto de venta\n     "
+      },
+      "cancelError": {
+        "invalid": null,
+        "describedby": null,
+        "msg": "Explica el motivo con al menos 10 caracteres."
+      },
+      "empleadoErrors": {
+        "invalid": 0,
+        "focus": "username",
+        "autocomplete": [
+          "username:-",
+          "password:new-password",
+          "fullName:off",
+          "phone:-",
+          "hireDate:-"
+        ]
+      },
+      "mobileMenu": {
+        "expanded": "true",
+        "inert": false
+      },
+      "titles": [
+        [
+          "01-login",
+          "Sistema de Punto de Venta para Autolavado · Autolavado",
+          "es-MX",
+          "Sistema de Punto de Venta para Autolavado"
+        ],
+        [
+          "02-login-error",
+          "Sistema de Punto de Venta para Autolavado · Autolavado",
+          "es-MX",
+          "Sistema de Punto de Venta para Autolavado"
+        ],
+        [
+          "03-login-vacio",
+          "Sistema de Punto de Venta para Autolavado · Autolavado",
+          "es-MX",
+          "Sistema de Punto de Venta para Autolavado"
+        ],
+        [
+          "04-venta",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "05-venta-tarjeta",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "06-venta-gratis",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "07-venta-codigo-invalido",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "08-ticket",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "09-cancelacion",
+          "Solicitar cancelación de venta · Autolavado",
+          "es-MX",
+          "Solicitar cancelación de venta"
+        ],
+        [
+          "10-cancelacion-error",
+          "Solicitar cancelación de venta · Autolavado",
+          "es-MX",
+          "Solicitar cancelación de venta"
+        ],
+        [
+          "11-movil-venta",
+          "Nueva venta · Autolavado",
+          "es-MX",
+          "Nueva venta"
+        ],
+        [
+          "12-corte",
+          "Corte del día · Autolavado",
+          "es-MX",
+          "Corte del día"
+        ],
+        [
+          "13-reportes",
+          "Reportes · Autolavado",
+          "es-MX",
+          "Reportes"
+        ],
+        [
+          "14-ventas-empleado",
+          "Ventas por empleado · Autolavado",
+          "es-MX",
+          "Ventas por empleado"
+        ],
+        [
+          "15-solicitudes",
+          "Solicitudes de cancelación · Autolavado",
+          "es-MX",
+          "Solicitudes de cancelación"
+        ],
+        [
+          "16-solicitudes-rechazo",
+          "Solicitudes de cancelación · Autolavado",
+          "es-MX",
+          "Solicitudes de cancelación"
+        ],
+        [
+          "17-paquetes",
+          "Paquetes · Autolavado",
+          "es-MX",
+          "Paquetes"
+        ],
+        [
+          "18-paquete-editar",
+          "Editar paquete · Autolavado",
+          "es-MX",
+          "Editar paquete"
+        ],
+        [
+          "19-promocion",
+          "Promoción · Autolavado",
+          "es-MX",
+          "Promoción"
+        ],
+        [
+          "20-promocion-confirmar",
+          "Promoción · Autolavado",
+          "es-MX",
+          "Promoción"
+        ],
+        [
+          "21-empleados",
+          "Empleados · Autolavado",
+          "es-MX",
+          "Empleados"
+        ],
+        [
+          "22-empleado-nuevo",
+          "Registrar empleado · Autolavado",
+          "es-MX",
+          "Registrar empleado"
+        ],
+        [
+          "23-empleado-validacion",
+          "Registrar empleado · Autolavado",
+          "es-MX",
+          "Registrar empleado"
+        ],
+        [
+          "24-movil-corte",
+          "Corte del día · Autolavado",
+          "es-MX",
+          "Corte del día"
+        ],
+        [
+          "25-movil-menu",
+          "Corte del día · Autolavado",
+          "es-MX",
+          "Corte del día"
+        ]
+      ],
+      "jsErrors": []
+    }
+  }
+}

@@ -29,7 +29,7 @@ export default function PackagesPage(root) {
       if (!packages.length) return render(box, EmptyState('No hay paquetes registrados', 'Agrega el primer paquete para empezar a vender.'));
       render(
         box,
-        html`<div class="table-wrap"><table class="table">
+        html`<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
           <thead><tr><th>Paquete</th><th>Incluye</th><th>Precio</th><th>Acciones</th></tr></thead>
           <tbody>${packages.map(
             (p) => html`<tr>

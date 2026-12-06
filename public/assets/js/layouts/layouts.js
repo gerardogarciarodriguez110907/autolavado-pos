@@ -1,5 +1,5 @@
 // Layouts compartidos: encabezado de empleado y barra lateral de administrador.
-import { html, render, $, on } from '../core/dom.js';
+import { html, raw, render, $, on } from '../core/dom.js';
 import { api } from '../core/api.js';
 import { session } from '../core/session.js';
 import { navigate } from '../core/router.js';
@@ -16,12 +16,21 @@ async function logout() {
   navigate('/login', { replace: true });
 }
 
+// WCAG 2.4.1: enlace para saltar el encabezado y el menú. Se maneja aquí para no alterar la URL (el router usa popstate).
+function skipToMain(event) {
+  event.preventDefault();
+  const main = document.getElementById('contenido');
+  main?.focus();
+  main?.scrollIntoView({ block: 'start' });
+}
+
 export function employeeLayout(root, { variant = 'sale' } = {}) {
   const user = session.user;
   const shift = user.shift ? ` · Turno ${user.shift.toLowerCase()}` : '';
   render(
     root,
-    html`<header class="emp-header">
+    html`<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <header class="emp-header">
       ${Brand({ href: '/venta' })}
       <nav aria-label="Principal">${variant === 'sale' ? html`<a href="/venta" data-link>Venta de paquetes</a>` : ''}</nav>
       ${variant === 'sale'
@@ -29,10 +38,11 @@ export function employeeLayout(root, { variant = 'sale' } = {}) {
         : html`<div class="user-inline">${user.fullName} · Empleado</div>`}
       <button class="btn btn-secondary" type="button" data-action="logout">Cerrar sesión</button>
     </header>
-    <main class="emp-main" data-outlet></main>`
+    <main class="emp-main" id="contenido" tabindex="-1" data-outlet></main>`
   );
-  const off = on(root, 'click', '[data-action=logout]', logout);
-  return { outlet: $('[data-outlet]', root), cleanup: off };
+  const offLogout = on(root, 'click', '[data-action=logout]', logout);
+  const offSkip = on(root, 'click', '.skip-link', skipToMain);
+  return { outlet: $('[data-outlet]', root), cleanup: () => { offLogout(); offSkip(); } };
 }
 
 const NAV = [
@@ -49,13 +59,14 @@ export function adminLayout(root, active) {
   const user = session.user;
   render(
     root,
-    html`<div class="admin">
+    html`<a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+    <div class="admin">
       <aside class="sidebar" id="admin-sidebar" aria-label="Menú de administración">
         ${Brand({ href: '/admin/corte' })}
         <div class="overline">Administración</div>
         <nav>
           ${NAV.map(
-            (item) => html`<a class="nav-item ${item.path === active ? 'is-active' : ''}" href="${item.path}" data-link ${item.path === active ? 'aria-current="page"' : ''}>
+            (item) => html`<a class="nav-item ${item.path === active ? 'is-active' : ''}" href="${item.path}" data-link ${item.path === active ? raw('aria-current="page"') : ''}>
               ${item.icon()}<span>${item.label}</span>${item.badge ? html`<span class="badge" data-pending-badge hidden></span>` : ''}
             </a>`
           )}
@@ -71,7 +82,7 @@ export function adminLayout(root, active) {
           <span class="system">Sistema de Punto de Venta para Autolavado</span>
           <div class="who"><strong>${user.fullName}</strong><span>Administrador</span></div>
         </header>
-        <main class="admin-main" data-outlet></main>
+        <main class="admin-main" id="contenido" tabindex="-1" data-outlet></main>
       </div>
     </div>`
   );
@@ -91,6 +102,7 @@ export function adminLayout(root, active) {
   syncInert();
   const offs = [
     on(root, 'click', '[data-action=logout]', logout),
+    on(root, 'click', '.skip-link', skipToMain),
     on(root, 'click', '[data-action=menu]', (_, btn) => btn.setAttribute('aria-expanded', String(shell.classList.toggle('menu-open')))),
     on(root, 'click', '.nav-item', () => shell.classList.remove('menu-open')),
   ];

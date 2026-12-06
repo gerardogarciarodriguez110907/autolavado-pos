@@ -40,7 +40,7 @@ export default function SalesByEmployeePage(root) {
         html`${report.employees.map(
           (e) => html`<section class="card employee-group">
             <div class="group-head"><h3>${e.name}</h3><span>${plural(e.packages, 'paquete', 'paquetes')} · ${formatMoney(e.income)}</span></div>
-            <div class="table-wrap"><table class="table">
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
               <thead><tr><th>Folio</th><th>Hora</th><th>Paquete</th><th>Precio</th><th>Estado</th></tr></thead>
               <tbody>${e.sales.map(
                 (s) => html`<tr>

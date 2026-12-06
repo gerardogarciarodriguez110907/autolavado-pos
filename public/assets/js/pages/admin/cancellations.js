@@ -59,7 +59,7 @@ export default function CancellationsPage(root) {
     }
     render(
       box,
-      html`<div class="table-wrap"><table class="table">
+      html`<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
         <thead><tr><th>Venta / importe</th><th>Empleado</th><th>Fecha</th><th>Paquete</th><th>Motivo</th><th>Resolución</th></tr></thead>
         <tbody>${requests.map(
           (r) => html`<tr>

@@ -4,7 +4,7 @@ import { api } from '../../core/api.js';
 import { navigate } from '../../core/router.js';
 import { adminLayout } from '../../layouts/layouts.js';
 import {
-  ErrorState, Field, Loading, clearFieldErrors, confirmDialog, readImageFile, setLoading, showFieldErrors, toast,
+  ErrorState, Field, Loading, clearFieldErrors, confirmDialog, markInvalid, readImageFile, setLoading, showFieldErrors, toast,
 } from '../../ui/components.js';
 import { icons } from '../../ui/icons.js';
 
@@ -122,6 +122,7 @@ export default function PackageFormPage(root, { params }) {
         const field = $('[data-field=image]', form);
         field.classList.remove('has-error');
         $('.field-error', field).hidden = true;
+        markInvalid(field, false);
       } catch (err) {
         showFieldErrors(form, { image: err.message });
       } finally {

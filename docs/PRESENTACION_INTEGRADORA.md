@@ -1,9 +1,29 @@
 # Presentación Integradora · Sistema de Punto de Venta para Autolavado
 
-> Documento construido a partir del análisis del código fuente (`src/`, `public/`, `tests/`).
-> Cada punto incluye: **contenido técnico**, **texto para la diapositiva** y **guion**.
-> Los diagramas están en Mermaid: pégalos en https://mermaid.live y exporta PNG/SVG.
-> **Diapositivas listas (18, con notas del orador):** https://claude.ai/artifact/UoTLmNPpTj72e4G9krmmpx · se pueden presentar en pantalla completa o descargar como PowerPoint/PDF.
+> **Repositorio:** https://github.com/gerardogarciarodriguez110907/autolavado-pos
+>
+> **Cada punto incluye** el contenido técnico, el texto para la diapositiva y el guion. Los diagramas están en Mermaid (en el PDF aparecen dibujados).
+>
+> **Evidencia con herramienta:** [`docs/evaluacion/Evaluacion_UX_Accesibilidad_Autolavado.xlsx`](evaluacion/Evaluacion_UX_Accesibilidad_Autolavado.xlsx)
+>
+> **Diapositivas (18, con notas del orador):** https://claude.ai/artifact/UoTLmNPpTj72e4G9krmmpx · se presentan en pantalla completa o se descargan como PowerPoint/PDF.
+
+## Índice según los requisitos de la presentación
+
+| Requisito | Dónde está |
+|---|---|
+| Objetivo | §1 Objetivo |
+| Descripción (DFR, BPMN) | §2.1 Requerimientos (DFR) · §2.2 BPMN |
+| Metodologías (ágil o tradicional) | §3 Metodología: Scrum con tablero Kanban |
+| Seguimiento (comunicación, Jira) | §4 Seguimiento y gestión: proyecto real en Jira, comunicación y ceremonias |
+| Diagramas UML de todo el proyecto | §5 Casos de uso, entidad-relación, clases y secuencia |
+| Escenario de operación (esquema conceptual) | §6 Escenario de operación |
+| Prototipos en Figma (construcción, journey map) | §7.1 Conceptualización y frames de Figma · §7.2 Customer Journey Map |
+| Pruebas de usabilidad y accesibilidad · evidencia UX | §8.3 Pruebas con 5 participantes, tareas y SUS · informes en `docs/usabilidad/` |
+| Evidencia con herramienta (Excel de evaluación) | §8.6 Libro de Excel (SUS, tareas, heurísticas, WCAG, contraste, requerimientos) |
+| Evidencia de heurísticas | §8.1 Evaluación v1.0 · §8.4 Antes y después (10/10) |
+| Accesibilidad (W3C) | §8.2 WCAG 2.1 AA · §8.7 Informe con la metodología WCAG-EM del W3C |
+| Funcionalidad del sistema | §9 Guion de la demostración · §7 Galería de capturas · §8.5 Verificación de los 18 requerimientos |
 
 **Ficha técnica del sistema (para tener a mano)**
 
@@ -15,7 +35,7 @@
 | Frontend | HTML + CSS + JavaScript ES Modules, enrutador propio con History API y carga diferida por pantalla |
 | Seguridad | Hash `scrypt` con sal, cookie `HttpOnly`/`SameSite=Lax` de 12 h, roles validados en servidor, CSP, `nosniff`, `X-Frame-Options`, verificación de `Origin`, protección de rutas `..` |
 | Extras | Generación de ticket PDF en el servidor, carga de fotografías (JPG/PNG/WEBP ≤ 3 MB) |
-| Pruebas | 10 pruebas de integración de la API con `node --test` (`tests/api.test.mjs`) |
+| Pruebas | 15 pruebas de integración de la API con `node --test` (`tests/api.test.mjs`) y 26 verificaciones en navegador |
 | Usuarios | 2 roles: **Empleado** (venta) y **Administrador** (gestión y reportes) |
 | Pantallas | 14 rutas, basadas en un diseño Figma de 31 pantallas y variantes |
 
@@ -1082,6 +1102,8 @@ Con los hallazgos de la evaluación heurística y de las pruebas con los 5 parti
 
 **Pendientes:** ninguno de la evaluación. Funciones nuevas agregadas en la v1.1: botón **"Dar tarjeta nueva"** (asigna el siguiente número libre) y recuadro de **visitas, faltantes y plazo** de la tarjeta.
 
+**Correcciones en Jira:** las historias del backlog SCRUM-20, 21, 27, 32, 33 y 34 corresponden a estas correcciones; están en el backlog y en el “Sprint 6 · Mejoras de UX” de Jira.
+
 ### 8.5 Verificación de los 18 requerimientos funcionales
 
 | RF | Requerimiento | Estado | Cómo se verificó |
@@ -1107,7 +1129,34 @@ Con los hallazgos de la evaluación heurística y de las pruebas con los 5 parti
 
 **Resultado:** 18 de 18 requerimientos funcionales cumplidos, 10 de 10 heurísticas, criterios WCAG 2.1 AA revisados en verde, `npm test` 15/15 y 26 verificaciones en navegador.
 
-**Correcciones en Jira:** las historias del backlog SCRUM-20, 21, 27, 32, 33 y 34 corresponden a estas correcciones; se pueden mover a un "Sprint 6 · Mejoras de UX" y marcar como *Done*.
+### 8.6 Evidencia con herramienta: libro de Excel
+
+Archivo: [`docs/evaluacion/Evaluacion_UX_Accesibilidad_Autolavado.xlsx`](evaluacion/Evaluacion_UX_Accesibilidad_Autolavado.xlsx). Todas las cifras se calculan con fórmulas (se recalculan si cambias una respuesta o un estado).
+
+| Hoja | Contenido | Resultado |
+|---|---|---|
+| Resumen | Indicadores tomados de las demás hojas | SUS 66.5 · 77 % sin ayuda · 10/10 heurísticas · 100 % WCAG revisado · 18/18 RF |
+| SUS | 10 respuestas de cada participante y puntaje `((Σ impares − 5) + (25 − Σ pares)) × 2.5` | P1 60 · P2 80 · P3 70 · P4 55 · P5 67.5 · promedio 66.5 (“Aceptable”) |
+| Tareas | T1–T6 × P1–P5 (S/A/N) y porcentaje de éxito | 100 % completadas · 77 % sin ayuda |
+| Heurísticas Nielsen | Estado v1.0, severidad, estado v1.1 y evidencia | v1.0: 1 cumple · 6 parciales · 3 faltan → v1.1: 10 cumplen |
+| WCAG 2.1 AA | 18 criterios del W3C con nivel, estado v1.0/v1.1 y técnica | 44 % → 100 % |
+| Contraste | Fórmula de luminancia relativa del W3C sobre los colores reales | v1.1: 7 de 7 pares cumplen (texto ≥ 4.5:1, controles ≥ 3:1) |
+| Requerimientos | RF-01 a RF-18 con la prueba que lo verifica | 18 de 18 |
+
+### 8.7 Accesibilidad W3C: informe con la metodología WCAG-EM
+
+Evaluación hecha según la *Website Accessibility Conformance Evaluation Methodology* (WCAG-EM 1.0) del W3C, contra las pautas **WCAG 2.1 nivel AA** (https://www.w3.org/TR/WCAG21/).
+
+| Paso WCAG-EM | Aplicación en el proyecto |
+|---|---|
+| 1. Definir el alcance | Toda la aplicación web: login, venta, ticket, solicitud de cancelación y las 7 secciones del administrador. Objetivo: WCAG 2.1 AA. Navegadores: Chromium (Edge) en escritorio y vista móvil de 390 px. |
+| 2. Explorar el sitio | 14 rutas y sus estados: tarjeta nueva, vigente, lavado gratis, vencida y ciclo completado; diálogos de confirmación, errores de formulario, avisos. |
+| 3. Muestra representativa | Login (con error), Nueva venta con tarjeta, Ticket, Solicitar cancelación, Corte del día, Solicitudes, Promoción y Empleados (formulario con validaciones). |
+| 4. Auditar la muestra | Revisión de código (etiquetas, roles ARIA, foco), cálculo de contraste con la fórmula del W3C (hoja *Contraste*), recorrido con teclado y verificaciones automatizadas en navegador (foco dentro de diálogos, títulos de página, `inert`, `aria-live`). |
+| 5. Informar | Hoja *WCAG 2.1 AA* del Excel: v1.0 cumplía 8 de 18 criterios revisados (44 %); v1.1 cumple 18 de 18 (100 %). |
+
+**Herramientas del W3C y relacionadas que se pueden mostrar en vivo:** el validador de HTML del W3C (https://validator.w3.org/nu/) sobre `public/index.html`, la lista de comprobaciones rápidas del W3C (*Easy Checks*, https://www.w3.org/WAI/test-evaluate/preliminary/) y la extensión WAVE o el panel *Accesibilidad* de las herramientas de desarrollo del navegador sobre la app en `http://localhost:3000`.
+
 
 ### Diapositiva
 **Usabilidad y accesibilidad**

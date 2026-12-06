@@ -7,3 +7,6 @@ data/
 .idea/
 .claude/
 .vscode/
+
+# Paquete de entrega generado
+*.zip

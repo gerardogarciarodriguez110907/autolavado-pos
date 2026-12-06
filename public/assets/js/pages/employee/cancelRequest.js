@@ -59,11 +59,11 @@ export default function CancelRequestPage(root) {
     }
     render(
       box,
-      html`<div class="table-wrap"><table class="table" role="grid" aria-label="Tus ventas recientes. Usa Enter para elegir una venta.">
+      html`<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table" role="grid" aria-label="Tus ventas recientes. Usa Enter para elegir una venta.">
         <thead><tr><th>Folio</th><th>Hora</th><th>Paquete</th><th>Importe</th><th>Estado</th><th><span class="sr-only">Ticket</span></th></tr></thead>
         <tbody>${state.sales.map((s) => {
           const selectable = s.status === 'vigente';
-          return html`<tr class="${selectable ? 'is-selectable' : 'is-disabled'} ${s.id === state.selectedId ? 'is-selected' : ''}" data-sale="${s.id}" tabindex="0" aria-selected="${s.id === state.selectedId}">
+          return html`<tr class="${selectable ? 'is-selectable' : 'is-disabled'} ${s.id === state.selectedId ? 'is-selected' : ''}" data-sale="${s.id}" tabindex="0" aria-selected="${String(s.id === state.selectedId)}">
             <td class="folio">${s.folio}</td>
             <td title="${formatShortDate(s.createdAt)}">${formatTime(s.createdAt)}</td>
             <td>${s.packageName.replace(/^Paquete \d+ · /, '')}</td>

@@ -44,7 +44,7 @@ export default function DayCutPage(root) {
           <div class="split" style="margin-top:20px">
             <div class="card table-card">
               ${report.employees.length
-                ? html`<div class="table-wrap"><table class="table">
+                ? html`<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
                     <thead><tr><th>Empleado</th><th>Paquetes vendidos</th><th>Ingresos</th></tr></thead>
                     <tbody>${report.employees.map((e) => html`<tr><td>${e.name}</td><td>${e.packages}</td><td>${formatMoney(e.income)}</td></tr>`)}
                       <tr><td class="strong">Total general</td><td class="strong">${report.packages}</td><td class="strong">${formatMoney(report.income)}</td></tr>
@@ -61,7 +61,7 @@ export default function DayCutPage(root) {
           ${report.cancellations.length
             ? html`<h2 class="section-title" style="margin-top:40px">Cancelaciones aprobadas</h2>
               <p class="page-subtitle">Ventas del día que no cuentan en los ingresos, con quién las aprobó.</p>
-              <div class="card table-card cancel-list"><div class="table-wrap"><table class="table">
+              <div class="card table-card cancel-list"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
                 <thead><tr><th>Folio</th><th>Paquete</th><th>Importe</th><th>Vendió</th><th>Aprobó</th><th>Motivo</th></tr></thead>
                 <tbody>${report.cancellations.map((c) => html`<tr><td class="folio">${c.folio}</td><td>${c.packageName.replace(/^Paquete \d+ · /, '')}${c.isFree ? ' (gratis)' : ''}</td><td>${formatMoney(c.amount)}</td><td>${c.employeeName}</td><td>${c.approverName ?? '—'}${c.resolvedAt ? html`<br /><span class="muted small">${formatTime(c.resolvedAt)}</span>` : ''}</td><td style="max-width:260px">${c.reason ?? '—'}</td></tr>`)}</tbody>
               </table></div></div>`

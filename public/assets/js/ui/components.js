@@ -46,9 +46,27 @@ export function showFieldErrors(form, fields = {}) {
     const err = $('.field-error', field);
     err.textContent = message;
     err.hidden = false;
+    markInvalid(field, true);
     first ||= $('input, textarea, select', field);
   }
   first?.focus();
+}
+
+// WCAG 1.3.1 / 3.3.1: el campo queda marcado como inválido y vinculado a su mensaje de error.
+export function markInvalid(field, invalid) {
+  const control = $('input, textarea, select', field);
+  const err = $('.field-error', field);
+  if (!control || !err) return;
+  err.id ||= `err-${field.dataset.field || control.name}`;
+  const ids = (control.getAttribute('aria-describedby') || '').split(' ').filter((x) => x && x !== err.id);
+  if (invalid) {
+    control.setAttribute('aria-invalid', 'true');
+    ids.unshift(err.id);
+  } else {
+    control.removeAttribute('aria-invalid');
+  }
+  if (ids.length) control.setAttribute('aria-describedby', ids.join(' '));
+  else control.removeAttribute('aria-describedby');
 }
 
 export function clearFieldErrors(form) {
@@ -57,6 +75,7 @@ export function clearFieldErrors(form) {
     const err = $('.field-error', f);
     err.hidden = true;
     err.textContent = '';
+    markInvalid(f, false);
   });
 }
 

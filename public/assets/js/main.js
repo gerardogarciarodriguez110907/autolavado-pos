@@ -2,7 +2,7 @@
 import { api, onUnauthorized } from './core/api.js';
 import { session } from './core/session.js';
 import { defineRoute, navigate, startRouter } from './core/router.js';
-import { toast } from './ui/components.js';
+import { markInvalid, toast } from './ui/components.js';
 
 const EMPLOYEE = ['employee'];
 const ADMIN = ['admin'];
@@ -36,6 +36,7 @@ document.addEventListener('input', (event) => {
   field.classList.remove('has-error');
   const err = field.querySelector('.field-error');
   if (err) err.hidden = true;
+  markInvalid(field, false);
 });
 
 async function boot() {

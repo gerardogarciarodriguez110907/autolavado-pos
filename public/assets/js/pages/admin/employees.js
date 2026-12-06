@@ -44,7 +44,7 @@ export default function EmployeesPage(root) {
     if (!employees.length) return render(box, EmptyState('Aún no hay empleados', 'Registra a tu equipo para que pueda iniciar sesión y vender.'));
     render(
       box,
-      html`<div class="table-wrap"><table class="table">
+      html`<div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
         <thead><tr><th>Empleado / Usuario</th><th>Teléfono</th><th>Fecha de ingreso</th><th>Turno</th><th class="text-right">Acciones</th></tr></thead>
         <tbody>${employees.map(
           (e) => html`<tr>

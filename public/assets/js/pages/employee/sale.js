@@ -18,6 +18,9 @@ export function normalizeCode(value) {
 }
 const isCompleteCode = (value) => /^(?:AL-?)?\d{4}$/.test(String(value).trim().toUpperCase().replace(/[\s_.]/g, ''));
 const isTyping = (el) => el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName));
+// WCAG 2.1.4: los atajos de una sola tecla se pueden desactivar (se recuerda en este equipo).
+const SHORTCUTS_KEY = 'autolavado.atajos';
+const shortcutsOn = () => localStorage.getItem(SHORTCUTS_KEY) !== 'off';
 
 export default function SalePage(root) {
   const { outlet, cleanup } = employeeLayout(root, { variant: 'sale' });
@@ -70,7 +73,8 @@ export default function SalePage(root) {
             <p class="my-requests" data-my-requests></p>
           </aside>
         </div>
-        <p class="kbd-hint">Atajos: <kbd>1</kbd>–<kbd>${Math.min(state.packages.length, 9)}</kbd> elegir paquete · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> confirmar venta</p>
+        <p class="kbd-hint">Atajos: <kbd>1</kbd>–<kbd>${Math.min(state.packages.length, 9)}</kbd> elegir paquete · <kbd>Ctrl</kbd> + <kbd>Enter</kbd> confirmar venta
+          <label class="kbd-toggle"><input type="checkbox" data-shortcuts ${shortcutsOn() ? 'checked' : ''} /> Atajos de una tecla (1–9) activos</label></p>
         <div class="sr-only" aria-live="polite" data-live></div>`
     );
     drawPackages();
@@ -88,14 +92,14 @@ export default function SalePage(root) {
       html`${state.packages.map((p, i) => {
         const disabled = isFree() && p.id !== state.freePackageId;
         const isSel = p.id === state.selectedId;
-        return html`<article class="package-card ${isSel ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}" aria-disabled="${disabled}">
+        return html`<article class="package-card ${isSel ? 'is-selected' : ''} ${disabled ? 'is-disabled' : ''}" aria-disabled="${String(Boolean(disabled))}">
           <img src="${p.imageUrl}" alt="${p.name}" loading="lazy" />
           <div class="body">
             <h3>${p.cardTitle}</h3>
             <p>${p.description}</p>
             <div class="foot">
               <span class="price">${formatMoney(p.price)}</span>
-              <button class="btn btn-secondary" type="button" data-choose="${p.id}" ${disabled ? 'disabled' : ''} aria-pressed="${isSel}" aria-label="${isSel ? 'Elegido' : 'Elegir'}: ${p.name}, ${formatMoney(p.price)}" aria-keyshortcuts="${i < 9 ? i + 1 : ''}" title="${i < 9 ? `Atajo: tecla ${i + 1}` : ''}">${isSel ? 'Elegido' : 'Elegir'}</button>
+              <button class="btn btn-secondary" type="button" data-choose="${p.id}" ${disabled ? 'disabled' : ''} aria-pressed="${String(Boolean(isSel))}" aria-label="${isSel ? 'Elegido' : 'Elegir'}: ${p.name}, ${formatMoney(p.price)}" aria-keyshortcuts="${i < 9 ? i + 1 : ''}" title="${i < 9 ? `Atajo: tecla ${i + 1}` : ''}">${isSel ? 'Elegido' : 'Elegir'}</button>
             </div>
           </div>
         </article>`;
@@ -183,8 +187,8 @@ export default function SalePage(root) {
         <div class="block">
           <div class="question" id="card-q">¿El cliente tiene tarjeta de promoción?</div>
           <div class="toggle-pair" role="group" aria-labelledby="card-q">
-            <button type="button" data-has-card="yes" aria-pressed="${state.hasCard}">Sí</button>
-            <button type="button" data-has-card="no" aria-pressed="${!state.hasCard}">No</button>
+            <button type="button" data-has-card="yes" aria-pressed="${String(Boolean(state.hasCard))}">Sí</button>
+            <button type="button" data-has-card="no" aria-pressed="${String(!state.hasCard)}">No</button>
           </div>
           <button class="btn btn-secondary btn-sm give-card" type="button" data-issue-card>${icons.check(14)} Dar tarjeta nueva</button>
           ${state.hasCard
@@ -279,7 +283,13 @@ export default function SalePage(root) {
 
   function reset() {
     Object.assign(state, { selectedId: null, hasCard: false, cardCode: '', card: null, freePackageId: null, replacedName: null, issuedCode: null });
-    load();
+    // WCAG 2.4.3: al cerrar el ticket el foco vuelve al inicio de la venta, no se pierde en <body>.
+    load().then(() => {
+      const h1 = $('h1', outlet);
+      if (!h1 || outlet.contains(document.activeElement)) return;
+      h1.setAttribute('tabindex', '-1');
+      h1.focus();
+    });
   }
 
   // Elige un paquete y devuelve el foco al mismo botón para no perder el lugar (WCAG 2.4.3).
@@ -317,7 +327,7 @@ export default function SalePage(root) {
       return;
     }
     if (isTyping(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
-    if (/^[1-9]$/.test(e.key)) {
+    if (/^[1-9]$/.test(e.key) && shortcutsOn()) {
       const pkg = state.packages[Number(e.key) - 1];
       if (pkg) {
         e.preventDefault();
@@ -330,6 +340,10 @@ export default function SalePage(root) {
   const offs = [
     cleanup,
     on(outlet, 'click', '[data-choose]', (_, btn) => choose(Number(btn.dataset.choose))),
+    on(outlet, 'change', '[data-shortcuts]', (_, box) => {
+      localStorage.setItem(SHORTCUTS_KEY, box.checked ? 'on' : 'off');
+      announce(box.checked ? 'Atajos de una tecla activados.' : 'Atajos de una tecla desactivados.');
+    }),
     on(outlet, 'click', '.help summary', (_, el) => setTimeout(() => (state.helpOpen = el.parentElement.open))),
     on(outlet, 'click', '[data-has-card]', (_, btn) => {
       const hasCard = btn.dataset.hasCard === 'yes';

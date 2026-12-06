@@ -44,7 +44,7 @@ export default function ReportsPage(root) {
         box,
         html`<div class="range-head"><h2>Resumen del periodo</h2><span>${formatRange(report.from, report.to, report.days.length)}</span>
             <button class="btn btn-secondary btn-sm" type="button" data-csv style="margin-left:auto">Descargar CSV (Excel)</button></div>
-          <div class="card report-card"><div class="table-wrap"><table class="table">
+          <div class="card report-card"><div class="table-wrap" tabindex="0" role="region" aria-label="Tabla (se puede desplazar horizontalmente)"><table class="table">
             <thead><tr><th>Fecha</th><th>Paquetes vendidos</th><th>Ingresos totales</th></tr></thead>
             <tbody>${report.days.map((d) => html`<tr><td>${formatWeekdayDate(d.date)}</td><td>${d.packages}</td><td>${formatMoney(d.income)}</td></tr>`)}</tbody>
             <tfoot><tr><td>Total general</td><td>${report.totalPackages}</td><td>${formatMoney(report.totalIncome)}</td></tr></tfoot>
