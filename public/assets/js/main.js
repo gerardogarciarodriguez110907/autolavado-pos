@@ -3,6 +3,7 @@ import { api, onUnauthorized } from './core/api.js';
 import { session } from './core/session.js';
 import { defineRoute, navigate, startRouter } from './core/router.js';
 import { markInvalid, toast } from './ui/components.js';
+import './ui/appearance.js';
 
 const EMPLOYEE = ['employee'];
 const ADMIN = ['admin'];
