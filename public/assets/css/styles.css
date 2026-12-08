@@ -341,7 +341,7 @@ input[type='date'].input::-webkit-calendar-picker-indicator { opacity: .55; curs
 .nav-item:hover { background: var(--hover); }
 .nav-item.is-active { background: var(--navy); color: #fff; }
 .nav-item.is-active svg { color: #fff; }
-.nav-item .badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: #c24c14; color: #fff; font-size: calc(11px * var(--fs)); font-weight: 700; display: grid; place-items: center; }
+.nav-item .badge { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--orange-600); color: #fff; font-size: calc(11px * var(--fs)); font-weight: 700; display: grid; place-items: center; }
 .sidebar-foot { margin-top: auto; padding: 0 6px; }
 .sidebar-foot p { font-size: calc(11px * var(--fs)); color: var(--muted); line-height: 1.8; }
 .sidebar-foot .btn-link { margin-top: 18px; }
@@ -593,7 +593,7 @@ h1[tabindex="-1"]:focus { outline: none; }
 
 /* WCAG 2.4.1 · enlace para saltar al contenido (visible solo al recibir el foco) */
 .skip-link { position: absolute; left: 12px; top: -60px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; }
-.skip-link:focus { top: 12px; outline: 3px solid #c24c14; outline-offset: 2px; }
+.skip-link:focus { top: 12px; outline: 3px solid var(--orange-600); outline-offset: 2px; }
 main:focus { outline: none; }
 /* WCAG 2.1.4 · interruptor de atajos de una tecla */
 .kbd-toggle { display: inline-flex; align-items: center; gap: 6px; margin-left: 12px; color: var(--ink); cursor: pointer; }
@@ -703,3 +703,69 @@ main:focus { outline: none; }
   .a11y-fab { padding: 0 14px; }
 }
 @media print { .a11y-dock { display: none !important; } }
+
+/* =========================================================
+   v1.4 · Daltonismo, color principal y ayuda
+   ========================================================= */
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover, #a8410f); }
+
+/* Daltonismo: paleta Okabe-Ito (azul / púrpura rojizo / ámbar), distinguible con protanopía,
+   deuteranopía y tritanopía. Los estados conservan además su texto (Vigente, Cancelada…). */
+@media screen {
+  html:not([data-theme='dark'])[data-cvd='on'] {
+    --success: #0a5d96;
+    --success-bg: #e2eff9;
+    --red: #9c2f6f;
+    --red-600: #7f2459;
+    --danger-bg: #f8e8f1;
+    --danger-soft: #7f2459;
+    --pending: #6e4800;
+    --pending-bg: #fcefc7;
+  }
+  html[data-theme='dark'][data-cvd='on'] {
+    --success: #7cc6f2;
+    --success-bg: #12293d;
+    --red: #f2a6d0;
+    --red-600: #9c2f6f;
+    --danger-bg: #35172a;
+    --danger-soft: #f2a6d0;
+    --pending: #f3d060;
+    --pending-bg: #352b0e;
+  }
+  html[data-cvd='on'] .btn-danger { background: #9c2f6f; }
+  html[data-cvd='on'] .btn-danger:hover:not(:disabled) { background: #7f2459; }
+  /* Las marcas de error no dependen solo del color */
+  html[data-cvd='on'] .field.has-error .input, html[data-cvd='on'] .field.has-error .select, html[data-cvd='on'] .field.has-error .textarea { border-width: 2px; border-style: dashed; }
+  html[data-cvd='on'] .field-error::before { content: '⚠ '; }
+  html[data-cvd='on'] .pill-vigente::before, html[data-cvd='on'] .pill-aprobada::before { content: '✓ '; }
+  html[data-cvd='on'] .pill-cancelada::before, html[data-cvd='on'] .pill-rechazada::before { content: '✕ '; }
+  html[data-cvd='on'] .pill-pendiente::before { content: '◷ '; }
+}
+
+/* ---------- Dock: ayuda + apariencia ---------- */
+.a11y-dock .dock-buttons { display: flex; gap: 10px; align-items: center; }
+.help-fab { width: 52px; min-height: 52px; padding: 0; justify-content: center; font-size: calc(22px * var(--fs)); }
+.help-fab svg { width: 24px; height: 24px; }
+.a11y-panel .lead-text { margin-top: 8px; font-size: calc(13.5px * var(--fs)); color: var(--muted); line-height: 1.5; }
+.help-contacts { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; }
+.help-contacts a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-size: calc(14px * var(--fs)); overflow-wrap: anywhere; }
+.help-contacts a:hover { background: var(--hover); }
+.help-contacts svg { width: 22px; height: 22px; flex: none; color: var(--orange-text); }
+.help-contacts small { display: block; font-size: calc(12px * var(--fs)); color: var(--muted); }
+.help-contacts strong { display: block; font-weight: 600; color: var(--ink); }
+
+/* Interruptor de daltonismo */
+.a11y-switch { margin-top: 10px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; font-size: calc(14px * var(--fs)); font-weight: 600; color: var(--text); }
+.a11y-switch input { width: 20px; height: 20px; flex: none; accent-color: var(--orange-600); }
+.a11y-switch small { display: block; font-weight: 400; font-size: calc(12px * var(--fs)); color: var(--muted); }
+
+/* Paleta del color principal */
+.a11y-accents { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.a11y-accents button, .a11y-accents label { position: relative; display: grid; place-items: center; min-height: 44px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); cursor: pointer; }
+.a11y-accents .dot { width: 24px; height: 24px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .25); }
+.a11y-accents [aria-pressed='true'], .a11y-accents label.is-active { box-shadow: inset 0 0 0 2px var(--ink); border-color: var(--ink); }
+.a11y-accents [aria-pressed='true']::after, .a11y-accents label.is-active::after { content: '✓'; position: absolute; right: 4px; top: 1px; font-size: 12px; font-weight: 700; color: var(--ink); }
+.a11y-accents input[type='color'] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.a11y-accents label:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.a11y-accents .custom-dot { background: conic-gradient(#e33, #ec3, #3c5, #3ce, #36e, #c3e, #e33); }
+.a11y-panel { max-height: calc(100vh - 110px); overflow-y: auto; }

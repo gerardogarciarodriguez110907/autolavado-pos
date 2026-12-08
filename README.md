@@ -104,7 +104,8 @@ set PORT=3001 && npm start       # CMD
 - El aviso de "sesión activa en este equipo" dice de quién es y desde qué hora.
 - Ticket PDF con idioma y título; menú lateral en móvil fuera del orden del foco mientras está cerrado.
 - Accesibilidad WCAG 2.1 AA: colores con contraste ≥ 4.5:1, foco visible, foco dentro de los diálogos, título por pantalla, anuncios para lector de pantalla y `prefers-reduced-motion`.
-- Botón **Apariencia** (esquina inferior derecha, en todas las pantallas): tema claro, oscuro o blanco y negro, y tamaño de letra del 90 % al 150 %. La elección se guarda en el equipo.
+- Botón **Apariencia** (esquina inferior derecha, en todas las pantallas): tema claro, oscuro o blanco y negro, modo para daltonismo (paleta Okabe-Ito y símbolos en los estados), paleta para elegir el color principal (con ajuste automático de contraste AA) y tamaño de letra del 90 % al 150 %. La elección se guarda en el equipo.
+- Botón **Ayuda (?)**: muestra el contacto de soporte (correo 20253ds066@utez.edu.mx y teléfono 777 440 6701).
 
 ## Estructura del proyecto
 
