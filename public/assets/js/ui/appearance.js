@@ -29,13 +29,21 @@ const currentAccent = () => {
   const v = (T.read(T.KEYS.accent) || '').toLowerCase();
   return T.isHex(v) ? v : T.DEFAULT_ACCENT;
 };
-const cvdOn = () => root.getAttribute('data-cvd') === 'on';
+const currentCvd = () => T.cvdType();
+const simOn = () => T.read(T.KEYS.sim) === 'on';
+
+// Matrices de simulación de Machado, Oliveira y Fernandes (2009), severidad 1.0.
+const SIM = {
+  protan: '0.152286 1.052583 -0.204868 0 0 0.114503 0.786281 0.099216 0 0 -0.003882 -0.048116 1.051998 0 0 0 0 0 1 0',
+  deutan: '0.367322 0.860646 -0.227968 0 0 0.280085 0.672501 0.047413 0 0 -0.011820 0.042940 0.968881 0 0 0 0 0 1 0',
+  tritan: '1.255528 -0.076749 -0.178779 0 0 -0.078411 0.930809 0.147602 0 0 0.004733 0.691367 0.303900 0 0 0 0 0 1 0',
+};
 
 function setTheme(theme) {
   if (theme === 'light') root.removeAttribute('data-theme');
   else root.setAttribute('data-theme', theme);
   write(T.KEYS.theme, theme);
-  T.applyAccent(currentAccent(), theme); // el tono del texto de acento depende del fondo
+  T.refreshAccent(); // el tono del texto de acento depende del fondo
 }
 function setSize(size) {
   root.style.setProperty('--fs', String(size));
@@ -43,12 +51,23 @@ function setSize(size) {
 }
 function setAccent(hex) {
   write(T.KEYS.accent, hex.toLowerCase());
-  T.applyAccent(hex.toLowerCase(), currentTheme());
+  T.refreshAccent();
 }
-function setCvd(on) {
-  if (on) root.setAttribute('data-cvd', 'on');
+function applySim() {
+  const cvd = currentCvd();
+  if (cvd && simOn()) root.setAttribute('data-cvd-sim', cvd);
+  else root.removeAttribute('data-cvd-sim');
+}
+function setCvd(type) {
+  if (T.CVD_TYPES.includes(type)) root.setAttribute('data-cvd', type);
   else root.removeAttribute('data-cvd');
-  write(T.KEYS.cvd, on ? 'on' : 'off');
+  write(T.KEYS.cvd, T.CVD_TYPES.includes(type) ? type : 'off');
+  T.refreshAccent();
+  applySim();
+}
+function setSim(on) {
+  write(T.KEYS.sim, on ? 'on' : 'off');
+  applySim();
 }
 
 const svg = (body) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${body}</svg>`;
@@ -80,7 +99,17 @@ function build() {
           <button type="button" data-theme-opt="dark"><span class="a11y-swatch dark" aria-hidden="true"></span>Oscuro</button>
           <button type="button" data-theme-opt="bw"><span class="a11y-swatch bw" aria-hidden="true"></span>Blanco y negro</button>
         </div>
-        <label class="a11y-switch"><input type="checkbox" data-cvd-toggle /><span>Modo para daltonismo<small>Cambia rojo y verde por azul y púrpura, y agrega símbolos a los estados.</small></span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Daltonismo</legend>
+        <div class="a11y-cvd">
+          <button type="button" class="none" data-cvd-opt="off">Sin ajuste</button>
+          <button type="button" data-cvd-opt="protan">Protanopía<small>No distingue el rojo</small></button>
+          <button type="button" data-cvd-opt="deutan">Deuteranopía<small>No distingue el verde</small></button>
+          <button type="button" data-cvd-opt="tritan">Tritanopía<small>No distingue azul y amarillo</small></button>
+        </div>
+        <p class="a11y-note" data-cvd-note hidden></p>
+        <label class="a11y-switch"><input type="checkbox" data-cvd-sim /><span>Simular cómo lo ve<small>Vista previa de la pantalla con ese tipo de daltonismo.</small></span></label>
       </fieldset>
       <fieldset>
         <legend>Color principal</legend>
@@ -99,6 +128,9 @@ function build() {
       </fieldset>
       <button type="button" class="btn btn-secondary btn-sm a11y-reset" data-appearance-reset>Restablecer apariencia</button>
     </div>
+    <svg class="cvd-filters" aria-hidden="true" focusable="false">
+      ${Object.entries(SIM).map(([k, m]) => `<filter id="cvd-sim-${k}" color-interpolation-filters="linearRGB"><feColorMatrix type="matrix" values="${m}"/></filter>`).join('')}
+    </svg>
     <div class="dock-buttons">
       <button type="button" class="a11y-fab help-fab" data-panel="help-panel" aria-expanded="false" aria-controls="help-panel" aria-label="Ayuda: contacto de soporte">${ICONS.help}</button>
       <button type="button" class="a11y-fab" data-panel="a11y-panel" aria-expanded="false" aria-controls="a11y-panel" aria-label="Apariencia: colores y tamaño de letra">${ICONS.appearance}<span>Apariencia</span></button>
@@ -110,22 +142,36 @@ function build() {
   const output = dock.querySelector('output');
   const smaller = dock.querySelector('[data-size-step="-1"]');
   const bigger = dock.querySelector('[data-size-step="1"]');
-  const cvdBox = dock.querySelector('[data-cvd-toggle]');
+  const simBox = dock.querySelector('[data-cvd-sim]');
+  const cvdNote = dock.querySelector('[data-cvd-note]');
+  const CVD_NOTES = {
+    protan: 'Activo: el color principal cambia a azul y los estados usan azul, bermellón y ámbar, con símbolos.',
+    deutan: 'Activo: el color principal cambia a azul y los estados usan azul, bermellón y ámbar, con símbolos.',
+    tritan: 'Activo: el color principal cambia a rojo frambuesa y los estados usan turquesa, rojo y gris, con símbolos.',
+  };
   const custom = dock.querySelector('[data-accent-custom]');
 
   function sync() {
     const theme = currentTheme();
     dock.querySelectorAll('[data-theme-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.themeOpt === theme)));
     const accent = currentAccent();
+    const cvd = currentCvd();
     let preset = false;
     dock.querySelectorAll('[data-accent]').forEach((b) => {
       const on = b.dataset.accent === accent;
       preset ||= on;
       b.setAttribute('aria-pressed', String(on));
+      b.disabled = Boolean(cvd); // con daltonismo se usa su paleta segura
     });
     custom.value = accent;
+    custom.disabled = Boolean(cvd);
     custom.closest('label').classList.toggle('is-active', !preset);
-    cvdBox.checked = cvdOn();
+    dock.querySelectorAll('[data-cvd-opt]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cvdOpt === (cvd || 'off'))));
+    cvdNote.hidden = !cvd;
+    cvdNote.textContent = cvd ? `${CVD_NOTES[cvd]} El color principal elegido se recupera al quitar el ajuste.` : '';
+    simBox.checked = Boolean(cvd) && simOn();
+    simBox.disabled = !cvd;
+    simBox.closest('label').classList.toggle('is-disabled', !cvd);
     const size = currentSize();
     output.textContent = `${Math.round(size * 100)} %`;
     smaller.disabled = size <= SIZES[0];
@@ -148,6 +194,8 @@ function build() {
     if (fab) { openPanel(openId() === fab.dataset.panel ? null : fab.dataset.panel); return; }
     const themeBtn = event.target.closest('[data-theme-opt]');
     if (themeBtn) { setTheme(themeBtn.dataset.themeOpt); sync(); return; }
+    const cvdBtn = event.target.closest('[data-cvd-opt]');
+    if (cvdBtn) { setCvd(cvdBtn.dataset.cvdOpt); sync(); return; }
     const accentBtn = event.target.closest('[data-accent]');
     if (accentBtn) { setAccent(accentBtn.dataset.accent); sync(); return; }
     const stepBtn = event.target.closest('[data-size-step]');
@@ -158,14 +206,15 @@ function build() {
       return;
     }
     if (event.target.closest('[data-appearance-reset]')) {
-      setCvd(false);
+      setSim(false);
+      setCvd('off');
       setSize(1);
       setAccent(T.DEFAULT_ACCENT);
       setTheme('light');
       sync();
     }
   });
-  cvdBox.addEventListener('change', () => { setCvd(cvdBox.checked); sync(); });
+  simBox.addEventListener('change', () => { setSim(simBox.checked); sync(); });
   custom.addEventListener('input', () => { setAccent(custom.value); sync(); });
 
   document.addEventListener('keydown', (event) => {

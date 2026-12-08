@@ -3,7 +3,7 @@
 // que usa el panel de apariencia (ui/appearance.js).
 (function () {
   var root = document.documentElement;
-  var KEYS = { theme: 'autolavado.tema', size: 'autolavado.letra', accent: 'autolavado.acento', cvd: 'autolavado.daltonismo' };
+  var KEYS = { theme: 'autolavado.tema', size: 'autolavado.letra', accent: 'autolavado.acento', cvd: 'autolavado.daltonismo', sim: 'autolavado.daltonismo.simular' };
   var DEFAULT_ACCENT = '#d9571a';
   var DARK_SURFACE = '#162130';
 
@@ -54,12 +54,35 @@
 
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 
-  window.AutolavadoTheme = { KEYS: KEYS, DEFAULT_ACCENT: DEFAULT_ACCENT, applyAccent: applyAccent, isHex: isHex, read: read };
+  // Daltonismo: cada tipo usa un color principal que esa persona distingue bien.
+  // Rojo-verde (protanopía y deuteranopía) → azul; azul-amarillo (tritanopía) → rojo frambuesa.
+  var CVD_TYPES = ['protan', 'deutan', 'tritan'];
+  var CVD_ACCENTS = { protan: '#0072b2', deutan: '#0072b2', tritan: '#c2185b' };
+  function cvdType() {
+    var v = read(KEYS.cvd);
+    if (v === 'on') v = 'deutan'; // versión anterior: un solo interruptor
+    return CVD_TYPES.indexOf(v) >= 0 ? v : null;
+  }
+  // Aplica el color principal efectivo: el del modo daltonismo si está activo, si no el elegido.
+  function refreshAccent() {
+    var t = root.getAttribute('data-theme');
+    var cvd = cvdType();
+    applyAccent(cvd ? CVD_ACCENTS[cvd] : read(KEYS.accent), t);
+  }
+
+  window.AutolavadoTheme = {
+    KEYS: KEYS, DEFAULT_ACCENT: DEFAULT_ACCENT, CVD_TYPES: CVD_TYPES,
+    applyAccent: applyAccent, refreshAccent: refreshAccent, cvdType: cvdType, isHex: isHex, read: read,
+  };
 
   var theme = read(KEYS.theme);
   if (theme === 'dark' || theme === 'bw') root.setAttribute('data-theme', theme);
-  if (read(KEYS.cvd) === 'on') root.setAttribute('data-cvd', 'on');
+  var cvd = cvdType();
+  if (cvd) {
+    root.setAttribute('data-cvd', cvd);
+    if (read(KEYS.sim) === 'on') root.setAttribute('data-cvd-sim', cvd);
+  }
   var fs = parseFloat(read(KEYS.size));
   if (fs >= 0.9 && fs <= 1.5) root.style.setProperty('--fs', String(fs));
-  applyAccent(read(KEYS.accent), theme);
+  refreshAccent();
 })();

@@ -709,38 +709,57 @@ main:focus { outline: none; }
    ========================================================= */
 .btn-primary:hover:not(:disabled) { background: var(--accent-hover, #a8410f); }
 
-/* Daltonismo: paleta Okabe-Ito (azul / púrpura rojizo / ámbar), distinguible con protanopía,
-   deuteranopía y tritanopía. Los estados conservan además su texto (Vigente, Cancelada…). */
+/* Daltonismo: cada tipo cambia el color principal (lo pone appearance-boot.js) y los colores de estado
+   por una paleta que esa persona distingue bien. Los estados conservan además texto y símbolo. */
 @media screen {
-  html:not([data-theme='dark'])[data-cvd='on'] {
-    --success: #0a5d96;
-    --success-bg: #e2eff9;
-    --red: #9c2f6f;
-    --red-600: #7f2459;
-    --danger-bg: #f8e8f1;
-    --danger-soft: #7f2459;
-    --pending: #6e4800;
-    --pending-bg: #fcefc7;
+  /* Rojo-verde (protanopía y deuteranopía): azul / bermellón / ámbar (Okabe-Ito) */
+  html:not([data-theme='dark'])[data-cvd='protan'], html:not([data-theme='dark'])[data-cvd='deutan'] {
+    --success: #0a5d96; --success-bg: #e2eff9;
+    --red: #a33d00; --red-600: #862f00; --danger-bg: #fbe9dd; --danger-soft: #862f00;
+    --pending: #6e4800; --pending-bg: #fcefc7;
   }
-  html[data-theme='dark'][data-cvd='on'] {
-    --success: #7cc6f2;
-    --success-bg: #12293d;
-    --red: #f2a6d0;
-    --red-600: #9c2f6f;
-    --danger-bg: #35172a;
-    --danger-soft: #f2a6d0;
-    --pending: #f3d060;
-    --pending-bg: #352b0e;
+  html[data-theme='dark'][data-cvd='protan'], html[data-theme='dark'][data-cvd='deutan'] {
+    --success: #7cc6f2; --success-bg: #12293d;
+    --red: #ffab76; --red-600: #a33d00; --danger-bg: #3a2010; --danger-soft: #ffab76;
+    --pending: #f3d060; --pending-bg: #352b0e;
   }
-  html[data-cvd='on'] .btn-danger { background: #9c2f6f; }
-  html[data-cvd='on'] .btn-danger:hover:not(:disabled) { background: #7f2459; }
-  /* Las marcas de error no dependen solo del color */
-  html[data-cvd='on'] .field.has-error .input, html[data-cvd='on'] .field.has-error .select, html[data-cvd='on'] .field.has-error .textarea { border-width: 2px; border-style: dashed; }
-  html[data-cvd='on'] .field-error::before { content: '⚠ '; }
-  html[data-cvd='on'] .pill-vigente::before, html[data-cvd='on'] .pill-aprobada::before { content: '✓ '; }
-  html[data-cvd='on'] .pill-cancelada::before, html[data-cvd='on'] .pill-rechazada::before { content: '✕ '; }
-  html[data-cvd='on'] .pill-pendiente::before { content: '◷ '; }
+  /* Azul-amarillo (tritanopía): rojo / turquesa / gris */
+  html:not([data-theme='dark'])[data-cvd='tritan'] {
+    --success: #00695c; --success-bg: #e0f2ef;
+    --red: #b71c1c; --red-600: #8e1515; --danger-bg: #fbe7e7; --danger-soft: #8e1515;
+    --pending: #4e4e4e; --pending-bg: #ececec;
+  }
+  html[data-theme='dark'][data-cvd='tritan'] {
+    --success: #6fd6c8; --success-bg: #10302c;
+    --red: #ff8a80; --red-600: #b71c1c; --danger-bg: #3a1716; --danger-soft: #ff8a80;
+    --pending: #d6d6d6; --pending-bg: #2e2e2e;
+  }
+  html[data-cvd] .btn-danger { background: var(--red-600); }
+  html[data-cvd] .btn-danger:hover:not(:disabled) { background: #5c1d00; }
+  /* Las marcas no dependen solo del color */
+  html[data-cvd] .field.has-error .input, html[data-cvd] .field.has-error .select, html[data-cvd] .field.has-error .textarea { border-width: 2px; border-style: dashed; }
+  html[data-cvd] .field-error::before { content: '⚠ '; }
+  html[data-cvd] .pill-vigente::before, html[data-cvd] .pill-aprobada::before { content: '✓ '; }
+  html[data-cvd] .pill-cancelada::before, html[data-cvd] .pill-rechazada::before { content: '✕ '; }
+  html[data-cvd] .pill-pendiente::before { content: '◷ '; }
+  html[data-cvd] .package-card.is-selected { border-style: dashed; }
+  html[data-cvd] a:not(.btn):not(.nav-item):not(.brand):not(.skip-link) { text-decoration: underline; }
+
+  /* Simulación (vista previa de cómo lo ve una persona con ese tipo de daltonismo) */
+  html[data-cvd-sim='protan']:not([data-theme='bw']) { filter: url(#cvd-sim-protan); }
+  html[data-cvd-sim='deutan']:not([data-theme='bw']) { filter: url(#cvd-sim-deutan); }
+  html[data-cvd-sim='tritan']:not([data-theme='bw']) { filter: url(#cvd-sim-tritan); }
 }
+
+/* Selector de tipo de daltonismo */
+.a11y-cvd { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.a11y-cvd button { min-height: 44px; padding: 6px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface); color: var(--text); font-size: calc(13px * var(--fs)); font-weight: 600; text-align: left; cursor: pointer; line-height: 1.25; }
+.a11y-cvd button small { display: block; font-weight: 400; font-size: calc(11.5px * var(--fs)); color: var(--muted); }
+.a11y-cvd button:hover { background: var(--hover); }
+.a11y-cvd button[aria-pressed='true'] { border-color: var(--orange-600); box-shadow: inset 0 0 0 2px var(--orange-600); }
+.a11y-cvd .none { grid-column: 1 / -1; }
+.a11y-note { margin-top: 8px; font-size: calc(12px * var(--fs)); color: var(--muted); line-height: 1.45; }
+.a11y-accents button:disabled { opacity: .4; cursor: not-allowed; }
 
 /* ---------- Dock: ayuda + apariencia ---------- */
 .a11y-dock .dock-buttons { display: flex; gap: 10px; align-items: center; }
@@ -754,10 +773,6 @@ main:focus { outline: none; }
 .help-contacts small { display: block; font-size: calc(12px * var(--fs)); color: var(--muted); }
 .help-contacts strong { display: block; font-weight: 600; color: var(--ink); }
 
-/* Interruptor de daltonismo */
-.a11y-switch { margin-top: 10px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; font-size: calc(14px * var(--fs)); font-weight: 600; color: var(--text); }
-.a11y-switch input { width: 20px; height: 20px; flex: none; accent-color: var(--orange-600); }
-.a11y-switch small { display: block; font-weight: 400; font-size: calc(12px * var(--fs)); color: var(--muted); }
 
 /* Paleta del color principal */
 .a11y-accents { margin-top: 10px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
@@ -769,3 +784,8 @@ main:focus { outline: none; }
 .a11y-accents label:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
 .a11y-accents .custom-dot { background: conic-gradient(#e33, #ec3, #3c5, #3ce, #36e, #c3e, #e33); }
 .a11y-panel { max-height: calc(100vh - 110px); overflow-y: auto; }
+.a11y-switch { margin-top: 10px; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); cursor: pointer; font-size: calc(13.5px * var(--fs)); font-weight: 600; color: var(--text); }
+.a11y-switch input { width: 20px; height: 20px; flex: none; accent-color: var(--orange-600); }
+.a11y-switch small { display: block; font-weight: 400; font-size: calc(12px * var(--fs)); color: var(--muted); }
+.a11y-switch.is-disabled { opacity: .5; cursor: not-allowed; }
+.cvd-filters { position: absolute; width: 0; height: 0; overflow: hidden; }
