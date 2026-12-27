@@ -1091,7 +1091,7 @@ Evaluación hecha según la *Website Accessibility Conformance Evaluation Method
 ### Cómo ejecutar el sistema
 
 ```powershell
-cd C:\Users\garci\source\repos\autolavado
+cd autolavado-pos
 ```
 ```powershell
 npm test

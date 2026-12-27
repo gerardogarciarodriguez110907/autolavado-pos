@@ -13,7 +13,7 @@ const ACCENTS = [
   { hex: '#0f8a8a', name: 'Turquesa' },
   { hex: '#5b6b7d', name: 'Gris' },
 ];
-const SUPPORT = { email: '20253ds066@utez.edu.mx', phone: '7774406701', phoneLabel: '777 440 6701' };
+const SUPPORT_URL = 'https://github.com/gerardogarciarodriguez110907/autolavado-pos/issues';
 
 const root = document.documentElement;
 
@@ -84,10 +84,9 @@ function build() {
   dock.innerHTML = `
     <div class="a11y-panel" id="help-panel" role="dialog" aria-labelledby="help-title" hidden>
       <h2 id="help-title">¿Necesitas ayuda?</h2>
-      <p class="lead-text">Si tienes un problema con el sistema, comunícate con soporte:</p>
+      <p class="lead-text">Si tienes un problema con el sistema, avisa al administrador o repórtalo aquí:</p>
       <ul class="help-contacts">
-        <li><a href="mailto:${SUPPORT.email}">${ICONS.mail}<span><small>Correo</small><strong>${SUPPORT.email}</strong></span></a></li>
-        <li><a href="tel:+52${SUPPORT.phone}">${ICONS.phone}<span><small>Teléfono</small><strong>${SUPPORT.phoneLabel}</strong></span></a></li>
+        <li><a href="${SUPPORT_URL}" target="_blank" rel="noopener noreferrer">${ICONS.mail}<span><small>GitHub (se abre en otra pestaña)</small><strong>Reportar un problema</strong></span></a></li>
       </ul>
     </div>
     <div class="a11y-panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-title" hidden>

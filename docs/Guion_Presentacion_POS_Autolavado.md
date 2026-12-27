@@ -136,7 +136,7 @@
 ### Preparación (antes de presentar)
 
 ```powershell
-cd C:\Users\garci\source\repos\autolavado
+cd autolavado-pos
 ```
 ```powershell
 npm test
