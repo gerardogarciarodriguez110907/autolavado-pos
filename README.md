@@ -1,49 +1,59 @@
 # Autolavado · Sistema de Punto de Venta
 
-Aplicación web completa, construida a partir del diseño de Figma ("Sin título", 31 pantallas y sus variantes).
-Incluye un backend en Node.js, una base de datos SQLite real y un frontend web modular. No necesita instalar dependencias.
+[![Pruebas](https://github.com/gerardogarciarodriguez110907/autolavado-pos/actions/workflows/pruebas.yml/badge.svg)](https://github.com/gerardogarciarodriguez110907/autolavado-pos/actions/workflows/pruebas.yml)
 
-## Instalar en otra computadora (desde GitHub)
+Aplicación web para un autolavado pequeño: registra ventas, lleva una tarjeta de lealtad por visitas y le da al dueño cortes, reportes y control de cancelaciones.
 
-1. Instala **Git** (https://git-scm.com) y **Node.js 22.13 o superior** (LTS de https://nodejs.org).
-2. Clona el repositorio y entra a la carpeta:
+**Tecnologías:** Node.js · SQLite · JavaScript, HTML y CSS, sin dependencias externas.
 
-   ```powershell
-   git clone https://github.com/gerardogarciarodriguez110907/autolavado-pos.git
-   cd autolavado-pos
-   ```
+![Pantalla de venta con un paquete elegido y una tarjeta de lealtad con 2 de 5 visitas](docs/img/05-tarjeta-vigente.png)
 
-3. Inicia el sistema (no hace falta `npm install`: no tiene dependencias):
+## Qué problema resuelve
 
-   ```powershell
-   npm start
-   ```
+Muchos autolavados registran sus ventas en libreta y usan tarjetas de sellos de papel, que se pierden o se falsifican. Este sistema:
 
-4. Abre **http://localhost:3000**. La primera vez se crea sola la base de datos `data/autolavado.db` con los paquetes y los usuarios iniciales (tabla de abajo). Para tener ventas de ejemplo: `npm run seed:demo`.
+- registra cada venta con folio, empleado y ticket;
+- cuenta las visitas y aplica solo el lavado gratuito;
+- exige motivo y aprobación para cancelar una venta.
 
-> La base de datos **no** se sube a GitHub (`data/` está en `.gitignore`): cada computadora tiene sus propias ventas. Para llevar los datos de una computadora a otra, copia el archivo `data/autolavado.db` (y la carpeta `data/uploads/` si cargaste fotos) con el sistema detenido.
+## Capturas
 
-## Requisitos
+| Corte del día (administrador) | Ticket digital (empleado) |
+|---|---|
+| ![Corte del día con ingresos, paquetes vendidos y desglose por empleado](docs/img/10-admin-corte-del-dia.png) | ![Ticket digital de un lavado gratuito](docs/img/08-ticket-digital.png) |
+| **Reportes por fechas** | **Solicitudes de cancelación** |
+| ![Reporte de ventas por rango de fechas](docs/img/11-admin-reportes.png) | ![Lista de solicitudes de cancelación](docs/img/13-admin-solicitudes.png) |
 
-- **Node.js 22.13 o superior** (se recomienda la versión LTS de https://nodejs.org).
-  Para comprobar tu versión: `node --version`.
+<details>
+<summary>Ver en móvil</summary>
 
-## Cómo ejecutarla (Windows, desde esta carpeta)
+<img src="docs/img/20-movil-corte.png" alt="Corte del día en un teléfono" width="300">
 
-```powershell
-cd C:\Users\garci\source\repos\autolavado
+</details>
+
+## Cómo ejecutarlo
+
+Necesitas [Git](https://git-scm.com) y [Node.js](https://nodejs.org) 22.13 o superior.
+
+```bash
+git clone https://github.com/gerardogarciarodriguez110907/autolavado-pos.git
+cd autolavado-pos
 npm start
 ```
 
-Después abre **http://localhost:3000** en tu navegador.
-No es necesario ejecutar `npm install`, porque el proyecto no tiene dependencias externas.
+Abre **http://localhost:3000**. No hace falta `npm install`. La base de datos se crea sola la primera vez; para cargar ventas de ejemplo, ejecuta `npm run seed:demo`.
 
 Si el puerto 3000 está ocupado:
 
 ```powershell
-$env:PORT=3001; npm start        # PowerShell
-set PORT=3001 && npm start       # CMD
+$env:PORT=3001; npm start    # PowerShell
 ```
+
+```bash
+PORT=3001 npm start          # macOS y Linux
+```
+
+> La base de datos no se sube a GitHub. Para pasar los datos a otra computadora, detén el sistema y copia la carpeta `data/`.
 
 ### Usuarios iniciales
 
@@ -89,7 +99,8 @@ set PORT=3001 && npm start       # CMD
 - Promoción: número de visitas y periodo en días, con vista previa en vivo.
 - Empleados: registro, edición y baja con confirmación. El sistema valida usuarios duplicados, teléfono de 10 dígitos, etc.
 
-## Novedades de la versión 1.1 (mejoras de usabilidad y accesibilidad)
+<details>
+<summary>Mejoras de usabilidad y accesibilidad</summary>
 
 - Cancelar un lavado gratuito devuelve el beneficio a la tarjeta del cliente.
 - Venta más rápida: atajos `1`–`6` para elegir paquete y `Ctrl`+`Enter` para confirmar; la tarjeta se consulta sola al teclear 4 dígitos y acepta `al0001`, `AL 0001` o `0001`.
@@ -105,12 +116,20 @@ set PORT=3001 && npm start       # CMD
 - Ticket PDF con idioma y título; menú lateral en móvil fuera del orden del foco mientras está cerrado.
 - Accesibilidad WCAG 2.1 AA: colores con contraste ≥ 4.5:1, foco visible, foco dentro de los diálogos, título por pantalla, anuncios para lector de pantalla y `prefers-reduced-motion`.
 - Botón **Apariencia** (esquina inferior derecha, en todas las pantallas): tema claro, oscuro o blanco y negro, ajuste para daltonismo por tipo (protanopía, deuteranopía o tritanopía: cambia el color principal y los estados a una paleta segura y agrega símbolos) con opción de simular cómo lo ve esa persona, paleta para elegir el color principal (con ajuste automático de contraste AA) y tamaño de letra del 90 % al 150 %. La elección se guarda en el equipo.
-- Botón **Ayuda (?)**: muestra el contacto de soporte (correo 20253ds066@utez.edu.mx y teléfono 777 440 6701).
+- Botón **Ayuda (?)**: indica cómo reportar un problema.
+
+</details>
+
+## Pruebas y calidad
+
+- **Pruebas de integración** de la API sobre una base de datos temporal: permisos, ventas, lealtad, cancelaciones y reportes. Se ejecutan con `npm test` y, en GitHub Actions, con cada cambio.
+- **Accesibilidad:** [auditoría WCAG 2.1 AA](docs/evaluacion/wcag/Auditoria_WCAG21_POS_Autolavado.md) con los problemas encontrados y sus correcciones.
+- **Usabilidad:** [recorridos cognitivos](docs/usabilidad) con cinco perfiles de usuario simulados.
 
 ## Estructura del proyecto
 
 ```
-autolavado/
+autolavado-pos/
 ├── server.js                 # Punto de entrada
 ├── package.json
 ├── src/
@@ -131,6 +150,7 @@ autolavado/
 │           ├── ui/           # Componentes reutilizables e iconos
 │           ├── layouts/      # Encabezado de empleado y barra lateral de admin
 │           └── pages/        # Una página por pantalla
+├── docs/                     # Documentación, capturas y auditoría WCAG
 ├── scripts/                  # seed-demo, reset-db
 ├── tests/api.test.mjs        # Pruebas de integración
 └── data/                     # Se crea al iniciar: autolavado.db y uploads/ (ignorado por git)
@@ -155,3 +175,25 @@ autolavado/
   - filtro de estado en Solicitudes;
   - el estado "Ciclo completado" de la tarjeta;
   - confirmación al salir de un formulario con cambios sin guardar.
+
+## Documentación
+
+- [Documento del proyecto](docs/Documento_Proyecto_POS_Autolavado.md): requerimientos, diagramas y diseño.
+- [Presentación integradora](docs/PRESENTACION_INTEGRADORA.md)
+
+## Créditos
+
+Proyecto integrador de la materia Análisis y Diseño de Software, 4.º C de Desarrollo de Software Multiplataforma, Universidad Tecnológica Emiliano Zapata del Estado de Morelos (UTEZ), 2026.
+
+**Desarrollo:** Gerardo García Rodríguez ([@gerardogarciarodriguez110907](https://github.com/gerardogarciarodriguez110907)) programó toda la aplicación: backend, base de datos, interfaz y pruebas.
+
+**Equipo del proyecto integrador**
+
+- Alondra Raziel Albarrán Candia
+- Ángel Said Brito Ibarra
+- Gerardo García Rodríguez
+- Yara Ayme Pacheco Mendoza
+- Ramón Rodríguez Memije
+- Jairo Jesús Velázquez Ojeda
+
+La tipografía [Inter](https://rsms.me/inter/) se distribuye con licencia OFL.

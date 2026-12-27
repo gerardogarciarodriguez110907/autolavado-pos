@@ -41,9 +41,9 @@ export function createSaleService(db, { packageService, cardService }) {
   const recentByUser = db.prepare(`${SALE_SELECT} WHERE s.user_id = ? ORDER BY s.id DESC LIMIT ?`);
   // Busca por folio (AV-0012), por paquete (encerado) o por hora (14:3) — heurística 6.
   const searchByUser = db.prepare(
-    `${SALE_SELECT} WHERE s.user_id = ?1
-       AND (s.folio LIKE ?2 OR s.package_name LIKE ?2 OR substr(s.created_at, 12, 5) LIKE ?2)
-     ORDER BY s.id DESC LIMIT ?3`
+    `${SALE_SELECT} WHERE s.user_id = ?
+       AND (s.folio LIKE ? OR s.package_name LIKE ? OR substr(s.created_at, 12, 5) LIKE ?)
+     ORDER BY s.id DESC LIMIT ?`
   );
 
   return {
@@ -102,7 +102,8 @@ export function createSaleService(db, { packageService, cardService }) {
 
     recentForUser(user, search = '', limit = 30) {
       const term = String(search || '').trim().slice(0, 40).replace(/[%_]/g, '');
-      const rows = term ? searchByUser.all(user.id, `%${term}%`, limit) : recentByUser.all(user.id, limit);
+      const like = `%${term}%`;
+      const rows = term ? searchByUser.all(user.id, like, like, like, limit) : recentByUser.all(user.id, limit);
       return rows.map(serializeSale);
     },
   };
